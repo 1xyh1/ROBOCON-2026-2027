@@ -1,0 +1,8 @@
+# Goal
+int32 item
+---
+# Result
+string message
+---
+# Feedback
+int32 progress

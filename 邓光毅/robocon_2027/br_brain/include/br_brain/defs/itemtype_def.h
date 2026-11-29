@@ -6,6 +6,7 @@
 //拿着的物块 （待定）
 enum class ItemType : uint8_t
 {
+    None,
     Earth,
     Sky,
     Mustika,

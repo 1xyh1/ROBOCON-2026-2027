@@ -23,6 +23,8 @@ bool SkillChassis::NavigateTo(double target_x, double target_y)
 
     bool need_plan = false;
 
+    
+
     //目标点变了就要重新规划
     if(this->is_path_planned && (target_x != this->last_target_x || target_y != this->last_target_y))
     {
@@ -41,20 +43,21 @@ bool SkillChassis::NavigateTo(double target_x, double target_y)
 
         if(this->is_path_planned)
         {
+            //如果已经规划过路径 并且更新障碍后不合法 则标记为未规划好路径
             if(!this->path_planner->IsPathValid())
             {
                 std::cout<<"[底盘] 路径被动态障碍截断 重规划\n";
                 this->is_path_planned = false;
-                need_plan = true;
             }
 
         }
-        else
-        {
-            need_plan = true;
-        }
 
+    }
 
+    //如果没有规划过路径 那么需要规划路径
+    if(!this->is_path_planned)
+    {
+        need_plan = true;
     }
 
 
@@ -68,6 +71,7 @@ bool SkillChassis::NavigateTo(double target_x, double target_y)
         {
             this->path_planner->SimplifyPath();
             this->is_path_planned = true;
+            this->nopath_cnt = 0;
             this->current_point = 0;
 
             this->last_target_x = target_x;
@@ -77,7 +81,16 @@ bool SkillChassis::NavigateTo(double target_x, double target_y)
         else
         {
             //其当前没有可行路径
-            std::cout<<"[底盘] 暂无可行路径 停下等待\n";
+
+            this->nopath_cnt++;
+            
+            //如果300个周期即3秒没有规划好路径 则再次输出日志
+            if(this->nopath_cnt >= 300)
+            {
+                this->nopath_cnt = 0;
+                std::cout<<"[底盘] 暂无可行路径 停下等待\n";
+            }
+            
             //this->path_planner->DumpDebugPgm(this->path_planner->out_path, "/home/dgydgy/draft/dyn.pgm");
         }
     }

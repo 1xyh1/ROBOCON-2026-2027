@@ -13,6 +13,9 @@ find_package(nav_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
 find_package(rosidl_default_generators REQUIRED)
+find_package(rclcpp_action REQUIRED)
+
+
 
 find_package(yaml-cpp REQUIRED)
 
@@ -84,6 +87,7 @@ target_include_directories(main PRIVATE include)
 
 ament_target_dependencies(main
     rclcpp              #ros2本体
+    rclcpp_action       #ros2 action
     std_msgs            #基础消息类型
     geometry_msgs       #几何消息
     nav_msgs            #导航信息
@@ -105,10 +109,29 @@ install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 rosidl_generate_interfaces(${PROJECT_NAME} 
     "msg/SpotState.msg"
     "msg/TransferState.msg"
-
+    "action/Fetch.action"
 )
 
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} rosidl_typesupport_cpp)
+
+
+
+
+add_executable(fetch_client_test src/test/fetch_client_test.cpp)
+target_include_directories(fetch_client_test PRIVATE include)
+ament_target_dependencies(fetch_client_test rclcpp rclcpp_action)
+target_link_libraries(fetch_client_test "${cpp_typesupport_target}")
+
+install(TARGETS fetch_client_test DESTINATION lib/${PROJECT_NAME})
+
+
+
+
+
+
+
+
+
 target_link_libraries(main "${cpp_typesupport_target}")
 target_link_libraries(main yaml-cpp)
 # message(STATUS "yaml-cpp found at: ${yaml-cpp_DIR}")

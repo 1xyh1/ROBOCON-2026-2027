@@ -28,7 +28,7 @@ void EnterField::Enter()
     NavigateRequire navi_require = {mission_details.target_area, mission_details.target_x, mission_details.target_y};
 
     //注册导航动作
-    this->action_sequnce->AddAction(std::make_unique<NavigateAction>(world_model, skill_layer, navi_require));
+    this->action_sequnce->AddAction(std::make_unique<NavigateAction>(this->world_model, this->skill_layer, navi_require));
 
 
 }
@@ -66,14 +66,14 @@ Mission::MissionStatus EnterField::Execute()
         return MissionStatus::Failed;
     }
 
-    ActionState state = this->action_sequnce->Execute();
+    ActionSequenceState state = this->action_sequnce->Execute();
 
     switch(state)
     {
-        case ActionState::DONE : 
+        case ActionSequenceState::DONE : 
             this->world_model->field_entered = true; 
             return MissionStatus::Done;
-        case ActionState::FAILED : return MissionStatus::Failed;
+        case ActionSequenceState::FAILED : return MissionStatus::Failed;
 
         default : return MissionStatus::Running;
     }
