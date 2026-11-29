@@ -61,6 +61,9 @@ private:
     //是否规划好路径
     bool is_path_planned = false;
 
+    //如果没有规划好路径 设置一个计时器 每隔一定周期(10ms)输出日志
+    int nopath_cnt = 0;
+
     //当前走到的路径的某个点
     int current_point = 0;
 

@@ -34,6 +34,8 @@ public:
     WorldModel();
 
     bool safety_flag = true;
+    bool match_over = false;
+    bool debug_require = false;
 
 
     //基础配置信息
@@ -123,6 +125,12 @@ public:
     //底盘速度
     double cmd_v = 0.0;     //  m/s
     double cmd_w = 0.0;     //  rad/s 角速度 逆时针为正
+
+
+
+    //Fetch抓取命令 由fetch动作和main函数来读写
+    ROS2ActionInfo::FETCH_CMD_INFO fetch_cmd_info;
+
 
 
 

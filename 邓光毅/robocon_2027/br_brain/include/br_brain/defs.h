@@ -12,6 +12,8 @@
 #include "br_brain/defs/transition_def.h"
 
 
+#include "br_brain/defs/ros2action.h"
+
 
 /*
 关于特殊派生模块内部的定义 不引入全局通用def中 如

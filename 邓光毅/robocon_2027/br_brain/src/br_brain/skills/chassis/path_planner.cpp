@@ -244,6 +244,11 @@ bool PathPlanner::PlanPath_AStar(double now_x, double now_y, double target_x, do
             //不符合的点不走
             if(nr < 0 || nr >= h || nc < 0 || nc >= w || occ[new_idx] == WorldModel::CELL_OCCUPIED)continue;
 
+            //不是自己队伍的格子并且不是公共格子不走
+            if(this->world_model->cells_info[new_idx].region_type != this->world_model->team_side && this->world_model->cells_info[new_idx].region_type != TeamSide::PUBLIC) continue;
+
+
+
             //如果这个点走过了 另外一条路径再走时不会更优则不入队
             if(walked[new_idx] != -1 && walked[cur.index] + 1 >= walked[new_idx]) continue;
 

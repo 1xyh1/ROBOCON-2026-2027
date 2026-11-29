@@ -15,7 +15,7 @@ void ActionSequence::StopActions()
 
 
 
-
+//需要传入动作的智能指针
 void ActionSequence::AddAction(std::unique_ptr<Action> action)
 {
     //将动作指针转移
@@ -27,14 +27,14 @@ void ActionSequence::AddAction(std::unique_ptr<Action> action)
     }
     else
     {
-        std::cout<<"[动作] 动作注册出现错误\n";
+        std::cout<<"[ActionSequence] 动作注册出现错误\n";
         return;
     }
 }
 
 
 
-ActionState ActionSequence::Execute()
+ActionSequenceState ActionSequence::Execute()
 {
     // if(this->finished) return ActionState::DONE;
 
@@ -56,20 +56,20 @@ ActionState ActionSequence::Execute()
         if(this->index >= this->actions_size)
         {
             finished = true;
-            std::cout<<"[Action] 动作链全部结束\n";
-            return ActionState::DONE;
+            std::cout<<"[ActionSequence] 动作链全部结束\n";
+            return ActionSequenceState::DONE;
         }
     }
     else if(state == ActionState::FAILED)
     {
         this->failed = true;
-        std::cout<<"[Action] 动作失败\n";
+        std::cout<<"[ActionSequence] 动作失败\n";
 
-        return ActionState::FAILED;
         //暂时没有决定好失败之后要做什么
+        return ActionSequenceState::FAILED;
     }
 
-    return ActionState::RUNNING;
+    return ActionSequenceState::RUNNING;
 
 
 }

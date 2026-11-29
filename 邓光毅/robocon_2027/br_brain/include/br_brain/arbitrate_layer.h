@@ -75,12 +75,13 @@ private:
     MissionID current_state = MissionID::Init;
 
 
+    //是否是远程控制
+    bool remote_control = false;
 
 
 
 
-    bool match_over = false;
-    bool debugging = false;
+    bool debugging = true;
 
 
 };

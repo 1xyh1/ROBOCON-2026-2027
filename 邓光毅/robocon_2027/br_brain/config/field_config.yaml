@@ -2,7 +2,7 @@
 
 race:
   time_total: 180.0     #比赛总时长 s
-  team_side:  blue      #比赛队伍
+  team_side:  red      #比赛队伍
  
 
 area_pose:

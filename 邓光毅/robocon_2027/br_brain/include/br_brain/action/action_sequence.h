@@ -17,6 +17,20 @@
 
 #include "br_brain/action/action.h"
 
+
+
+enum class ActionSequenceState : uint8_t
+{
+    IDLE,
+    RUNNING,
+    DONE,
+    FAILED,
+};
+
+
+
+
+
 class ActionSequence
 {
 public:
@@ -27,7 +41,7 @@ public:
 
 
     void AddAction(std::unique_ptr<Action> action);
-    ActionState Execute();
+    ActionSequenceState Execute();
     void StopActions();
 
 

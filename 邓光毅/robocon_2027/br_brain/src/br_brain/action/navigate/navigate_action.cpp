@@ -40,6 +40,23 @@ NavigateAction::NavigateAction(WorldModel* world_model, SkillLayer* skill_layer,
 
 
 
+
+void NavigateAction::ResetAction()
+{
+    //动作失败时重试
+    this->step_idx = 0;
+    this->final_state_id = 0;
+    this->route_planner.out_path.clear();
+
+
+}
+
+
+
+
+
+
+
 void NavigateAction::Start()
 {
 

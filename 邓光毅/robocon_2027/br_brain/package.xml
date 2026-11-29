@@ -24,6 +24,7 @@
   <depend>sensor_msgs</depend>
   <depend>ament_index</depend>
   <depend>yaml-cpp</depend>
+  <depend>rclcpp_action</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

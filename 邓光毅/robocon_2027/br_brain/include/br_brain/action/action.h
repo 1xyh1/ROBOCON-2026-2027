@@ -48,6 +48,7 @@ public:
     virtual ~Action() = default;
 
     virtual void Start() = 0;
+    virtual void ResetAction() = 0;
 
     void StopAction();
 

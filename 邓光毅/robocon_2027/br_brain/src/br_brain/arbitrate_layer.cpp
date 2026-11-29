@@ -94,7 +94,7 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
         if(event == Event::Buzzer)
         {
             std::cout<<"[仲裁] 收到Buzzer事件 \n";
-            this->match_over = true;
+            this->world_model->match_over = true;
         } 
 
 
@@ -106,6 +106,20 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
     }
 
 
+    //判断此时是否是遥控器控制 如果是则主控不接管 将当前状态置为Idle
+    if(this->remote_control)
+    {
+        
+        if(this->current_state != MissionID::Idle)
+        {
+            this->SetState(MissionID::Idle);
+        }
+
+        std::cout<<"[仲裁] 遥控器操作中 上位机不参与\n";
+        return;
+    }
+
+
     //当前的运行任务状态
     switch(this->current_state)
     {
@@ -113,7 +127,10 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
             //开赛信号
             if(event == Event::Start)
             {
-                this->EnterMission(this->ChooseMission());
+                // this->EnterMission(this->ChooseMission());
+                
+                //开赛时先切换到闲置状态 再分配
+                this->SetState(MissionID::Idle);
                 
             }
 
@@ -121,8 +138,10 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
         
         case MissionID::Idle ://闲置的时候分配任务
         {
-            if(this->match_over || this->world_model->safety_flag == false) break;
+            if(this->world_model->match_over || this->world_model->safety_flag == false) break;
             
+            //如果处于debug模式但是没有debug请求 也不分配任务
+            if(!this->world_model->debug_require && this->debugging)break;
             //直接分配任务    
             this->EnterMission(this->ChooseMission());
     
@@ -251,12 +270,12 @@ void ArbitrateLayer::EnterMission(MissionDetails mission_details)
 bool ArbitrateLayer::NeedInterrupt()
 {
     //需要debug调试
-    if(this->debugging && this->current_state != MissionID::Debug)
-    {
+    // if(this->debugging && this->current_state != MissionID::Debug)
+    // {
 
-        std::cout<<"[Debug] 处于debug模式 将打断其他任务\n";
-        return true;
-    } 
+    //     std::cout<<"[Debug] 处于debug模式 将打断其他任务\n";
+    //     return true;
+    // } 
 
 
     return false;

@@ -13,11 +13,12 @@
 #include "geometry_msgs/msg/pose_with_covariance_stamped.hpp"
 
 #include <ament_index_cpp/get_package_share_directory.hpp>
-
+#include "rclcpp_action/rclcpp_action.hpp"
 
 //自定义消息格式的头文件
 #include "br_brain/msg/spot_state.hpp"
 #include "br_brain/msg/transfer_state.hpp"
+#include "br_brain/action/fetch.hpp"
 
 
 
@@ -52,6 +53,9 @@ rm /dev/shm/sem.fastrtps_* /dev/shm/fastrtps_* 2>/dev/null
 ros2 daemon stop
 
 
+debug消息
+ros2 topic pub /debug std_msgs/msg/String "{data: debug}" --once
+
 
 ros2 topic pub /event std_msgs/msg/String "{data: start}" --once
 ros2 topic pub /event std_msgs/msg/String "{data: buzzer}" --once
@@ -63,6 +67,17 @@ ros2 topic pub /spot_info br_brain/msg/SpotState "{spot: 200, build_state: 1}" -
 
 
 */
+
+
+
+
+
+//ROS2中Action有关
+using Fetch = br_brain::action::Fetch;
+using GoalHandleFetch = rclcpp_action::Client<Fetch>::GoalHandle;
+
+
+
 
 
 
@@ -88,6 +103,17 @@ public:
         Assembler::Assemble(this->world_model, this->skill_layer, this->arbitrate_layer, global_yaml);
 
 
+
+        this->debug_sub = this->create_subscription<std_msgs::msg::String>(
+            "/debug", 10,
+            [this](const std_msgs::msg::String::SharedPtr msg)
+            {
+                if(msg->data == "debug")
+                {
+                    this->world_model->debug_require = true;
+                }
+            }
+        );
 
 
         //裁判事件订阅 字符串映射为Event
@@ -141,6 +167,16 @@ public:
 
 
 
+
+        //ros2 action
+        this->fetch_action_client = rclcpp_action::create_client<Fetch>(this, "Fetch_action");
+
+
+
+
+
+
+
         RCLCPP_INFO(this->get_logger(), "BR启动 100hz 事件话题 /event 输入 start/retry/buzzer");
 
     }
@@ -162,7 +198,10 @@ private:
     std::unique_ptr<ArbitrateLayer> arbitrate_layer;
 
 
-
+    //debug节点订阅
+    rclcpp::Subscription<std_msgs::msg::String>::SharedPtr debug_sub; 
+    
+    //监听外部事件
     rclcpp::Subscription<std_msgs::msg::String>::SharedPtr referee_sub;     //监听外部事件
     rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub;      //里程计监听
     rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr scan_sub;  //雷达扫描监听
@@ -176,9 +215,27 @@ private:
     rclcpp::Subscription<br_brain::msg::TransferState>::SharedPtr transferinfo_sub;
     
 
+    //处理fetch动作 使用ROS2 Action
+    rclcpp_action::Client<Fetch>::SharedPtr fetch_action_client;
+    GoalHandleFetch::SharedPtr fetch_goal_handle;
+
+
+
+
+
+
+
     Event current_event = Event::None;
 
+
+
+
+
     int print_tick = 0;
+
+
+
+
 
 private:
 
@@ -259,6 +316,10 @@ private:
         this->cmd_vel_pub->publish(cmd);
 
 
+        //发送fetch抓取命令
+        this->Fetch_cmd_send();
+
+
 
         this->print_tick++;
         if(this->print_tick >= 400)
@@ -312,6 +373,94 @@ private:
         this->world_model->UpdateTransferInfo(item, cnt);
 
     }
+
+
+
+
+
+    //客户端发送命令请求 附上对应goal
+    void Fetch_cmd_send()
+    {
+        ROS2ActionInfo::FETCH_CMD_INFO& cmd_info = this->world_model->fetch_cmd_info;
+
+        //如果没有发送要求 或者已经发送了 return返回
+        if(!cmd_info.need_send || cmd_info.is_sent) return;
+
+
+
+        //判断是否存在服务器
+        if(!this->fetch_action_client->wait_for_action_server(std::chrono::seconds(3)))
+        {
+            RCLCPP_ERROR(this->get_logger(), "找不到 fetch 服务器");
+            cmd_info.state = ROS2ActionInfo::ActionState::Failed;
+            // this->world_model->debug_require = false;
+            return;
+        }
+
+
+
+
+        
+
+        //此时不需要再发送 并且标记已经发送了
+        cmd_info.need_send = false;
+        cmd_info.is_sent = true;
+        // this->world_model->debug_require = false;
+
+        int item = 0;
+        if(cmd_info.item == ItemType::Earth) item = 1;
+        if(cmd_info.item == ItemType::Sky) item = 2;
+        if(cmd_info.item == ItemType::Mustika) item = 3;
+
+
+        Fetch::Goal goal;
+
+        goal.item = item;
+
+        rclcpp_action::Client<Fetch>::SendGoalOptions opt;
+
+
+        opt.goal_response_callback = [this](const GoalHandleFetch::SharedPtr& gh)
+        {
+            if(!gh) { RCLCPP_INFO(this->get_logger(), "goal 被拒绝"); return; }
+
+            RCLCPP_INFO(this->get_logger(), "goal 被接受");
+            this->fetch_goal_handle = gh;
+            this->world_model->fetch_cmd_info.state = ROS2ActionInfo::ActionState::Running;
+
+        };
+
+        opt.feedback_callback = [this](GoalHandleFetch::SharedPtr, const std::shared_ptr<const Fetch::Feedback> fb)
+        {
+            std::cout<<fb->progress<<"\n";
+
+        };
+
+        opt.result_callback = [this](const GoalHandleFetch::WrappedResult& r)
+        {
+            if(r.result)
+            {
+                RCLCPP_INFO(this->get_logger(), "结束 code=%d message=%s",
+                            (int)r.code, r.result->message.c_str());
+
+                
+                if(r.result->message == "success")
+                this->world_model->fetch_cmd_info.state = ROS2ActionInfo::ActionState::Success; 
+            }
+            else
+            {
+                RCLCPP_INFO(this->get_logger(), "结束 code=%d 无结果", (int)r.code);
+
+            }
+        };
+
+        this->fetch_action_client->async_send_goal(goal, opt);
+
+
+    }
+
+
+
 
 
 
