@@ -172,6 +172,7 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
             {
                 this->current_mission->Stop();
                 this->current_mission.reset();  //释放唯一指针
+
                 if(mission_status == Mission::MissionStatus::Done)
                 {
                     this->SetState(MissionID::Idle);
@@ -204,6 +205,8 @@ void ArbitrateLayer::ArbitrateUpdate(Event event)
             {
                 this->current_mission->Stop();
                 this->current_mission.reset();  //释放唯一指针
+                this->world_model->debug_require = false;
+                std::cout<<"[仲裁] 任务结束\n";
                 if(mission_status == Mission::MissionStatus::Done)
                 {
                     this->SetState(MissionID::Idle);

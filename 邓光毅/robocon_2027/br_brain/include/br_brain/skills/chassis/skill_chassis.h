@@ -4,9 +4,13 @@
 
 #include "br_brain/skills/chassis/path_planner.h"
 
+#include "br_brain/utils/fsm_base.h"
 
+#include "br_brain/skills/chassis/skill_chassis_defs.h"
 
 #include <vector>
+
+
 
 /*
 
@@ -20,6 +24,11 @@
 
 底盘调用雷达数据判断是否要急刹
 底盘调用雷达数据获取动态物体信息 并将其可能的路径全部标记为障碍 并设置其存在时间
+
+
+
+目前将上下楼梯的方法放在底盘
+
 
 
 */
@@ -36,7 +45,16 @@ public:
     
     bool NavigateTo(double target_x, double target_y);    
     bool GoToPoint(double target_x, double target_y);   //true = 到达
+
+    //前进一小段 方法
+    bool MoveFoward();
+
+    //调整朝向角
     bool TurnTo(double target_yaw);
+
+
+    //上下楼梯方法
+    bool Lift(bool upward);
 
 
 
@@ -52,6 +70,10 @@ private:
     bool Need_RePlanned();
 
 
+
+    /// 重置上下楼梯信息
+    void ResetLiftInfo();
+    void FinishLift();
 
 private:
 
@@ -74,6 +96,17 @@ private:
 
     //前一个动态图更新世纪
     size_t last_dyn_version = -1;   //-1表示暂未开始更新
+
+
+
+    //上楼梯方法状态机
+    FSM<LiftState> lift_up_fsm;
+    LiftState up_first{};
+    LiftState up_final{};
+
+    bool is_lifting = false;
+    int move_foward_cnt = 0;
+    static constexpr int MOVE_FOWARD_LIMIT = 200;
 
 
 

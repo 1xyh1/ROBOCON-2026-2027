@@ -19,6 +19,7 @@
 #include "br_brain/msg/spot_state.hpp"
 #include "br_brain/msg/transfer_state.hpp"
 #include "br_brain/action/fetch.hpp"
+#include "br_brain/action/lift.hpp"
 
 
 
@@ -75,6 +76,9 @@ ros2 topic pub /spot_info br_brain/msg/SpotState "{spot: 200, build_state: 1}" -
 //ROS2中Action有关
 using Fetch = br_brain::action::Fetch;
 using GoalHandleFetch = rclcpp_action::Client<Fetch>::GoalHandle;
+
+using Lift = br_brain::action::Lift;
+using GoalHandleLift = rclcpp_action::Client<Lift>::GoalHandle;
 
 
 
@@ -170,7 +174,7 @@ public:
 
         //ros2 action
         this->fetch_action_client = rclcpp_action::create_client<Fetch>(this, "Fetch_action");
-
+        this->lift_action_client = rclcpp_action::create_client<Lift>(this, "Lift_action");
 
 
 
@@ -218,6 +222,10 @@ private:
     //处理fetch动作 使用ROS2 Action
     rclcpp_action::Client<Fetch>::SharedPtr fetch_action_client;
     GoalHandleFetch::SharedPtr fetch_goal_handle;
+
+    //处理Lift动作
+    rclcpp_action::Client<Lift>::SharedPtr lift_action_client;
+    GoalHandleLift::SharedPtr lift_goal_handle;
 
 
 
@@ -318,6 +326,7 @@ private:
 
         //发送fetch抓取命令
         this->Fetch_cmd_send();
+        this->Lift_cmd_send();
 
 
 
@@ -458,6 +467,71 @@ private:
 
 
     }
+
+
+    void Lift_cmd_send()
+    {
+        ROS2ActionInfo::LIFT_CMD_INFO& cmd_info = this->world_model->lift_cmd_info;
+
+        //如果没有发送要求 或者已经发送了 return返回
+        if(!cmd_info.need_send || cmd_info.is_sent) return;
+
+        //判断是否存在服务器
+        if(!this->lift_action_client->wait_for_action_server(std::chrono::seconds(3)))
+        {
+            RCLCPP_ERROR(this->get_logger(), "找不到 Lift 服务器");
+            cmd_info.state = ROS2ActionInfo::ActionState::Failed;
+            // this->world_model->debug_require = false;
+            return;
+        }
+        cmd_info.need_send = false;
+        cmd_info.is_sent = true;
+        uint8_t status = cmd_info.status_goal;
+        int num = status;
+
+        Lift::Goal goal;
+        goal.status = status;
+        rclcpp_action::Client<Lift>::SendGoalOptions opt;
+
+
+        opt.goal_response_callback = [this](const GoalHandleLift::SharedPtr& gh)
+        {
+            if(!gh) { RCLCPP_INFO(this->get_logger(), "goal 被拒绝"); return; }
+            RCLCPP_INFO(this->get_logger(), "goal 被接受");
+            this->lift_goal_handle = gh;
+            this->world_model->lift_cmd_info.state = ROS2ActionInfo::ActionState::Running;
+        };
+
+        opt.result_callback = [this, num](const GoalHandleLift::WrappedResult& r)
+        {
+            if(r.result)
+            {
+                RCLCPP_INFO(this->get_logger(), "结束 code=%d message=%s",(int)r.code, r.result->message.c_str());
+                if(r.result->message == "success")
+                this->world_model->lift_cmd_info.state = ROS2ActionInfo::ActionState::Success; 
+            }
+            else
+            {
+                RCLCPP_INFO(this->get_logger(), "结束 code=%d 无结果", (int)r.code);
+                std::cout<<"[ROS2Action] 上楼梯中 "<<num<<" status完成\n";
+                this->world_model->lift_cmd_info.state = ROS2ActionInfo::ActionState::Failed;
+            }
+        };
+        
+        this->lift_action_client->async_send_goal(goal, opt);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
