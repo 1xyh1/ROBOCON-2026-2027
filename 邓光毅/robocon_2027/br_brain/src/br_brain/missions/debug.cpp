@@ -9,7 +9,7 @@
 
 #include "br_brain/action/fetch/fetch_action.h"
 
-
+#include "br_brain/skills/chassis/skill_chassis.h"
 
 
 
@@ -60,22 +60,33 @@ Mission::MissionStatus Debug::Execute()
         return MissionStatus::Failed;
     }
 
-    ActionSequenceState state = this->action_sequnce->Execute();
+    SkillChassis* chassis = this->skill_layer->Borrow<SkillChassis>();
 
-    switch(state)
+    bool result = chassis->Lift(1);
+    if(result)
     {
-        case ActionSequenceState::DONE : 
-            this->world_model->debug_require = false;
-            std::cout<<"[调试任务] 调试任务Done\n";
-            return MissionStatus::Done;
-            
-        case ActionSequenceState::FAILED : 
-            this->world_model->debug_require = false;
-            std::cout<<"[调试任务] 调试任务failed\n";
-            return MissionStatus::Failed;
-
-        default : return MissionStatus::Running;
+        std::cout<<"[调试任务] 上楼梯完成\n";
+        return MissionStatus::Done;
     }
+
+    return MissionStatus::Running;
+
+    // ActionSequenceState state = this->action_sequnce->Execute();
+
+    // switch(state)
+    // {
+    //     case ActionSequenceState::DONE : 
+    //         this->world_model->debug_require = false;
+    //         std::cout<<"[调试任务] 调试任务Done\n";
+    //         return MissionStatus::Done;
+            
+    //     case ActionSequenceState::FAILED : 
+    //         this->world_model->debug_require = false;
+    //         std::cout<<"[调试任务] 调试任务failed\n";
+    //         return MissionStatus::Failed;
+
+    //     default : return MissionStatus::Running;
+    // }
 
 
 }

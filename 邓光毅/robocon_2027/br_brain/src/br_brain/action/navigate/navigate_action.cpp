@@ -217,7 +217,7 @@ void NavigateAction::Start()
                 if(t->kind == TransitionKind::Stair)
                 {
                     
-                    //待写具体的上楼梯及其判断成功与否的动作
+                    //待写具体的上下楼梯及其判断成功与否的动作
                     std::cout<<"[NavFSM] 阶梯运动中\n";
                     return SR::RUNNING;
                 }

@@ -36,7 +36,12 @@ void ActionSequence::AddAction(std::unique_ptr<Action> action)
 
 ActionSequenceState ActionSequence::Execute()
 {
-    // if(this->finished) return ActionState::DONE;
+    // 如果没有任何动作 返回failed
+    if(this->actions_size == 0)
+    {
+        std::cout<<"[ActionSequence] 没有任何Action注册\n";
+        return ActionSequenceState::FAILED;
+    } 
 
     if(!this->started)
     {

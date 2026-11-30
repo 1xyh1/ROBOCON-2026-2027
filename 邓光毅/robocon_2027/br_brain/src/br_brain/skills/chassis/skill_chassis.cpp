@@ -12,6 +12,149 @@ SkillChassis::SkillChassis(WorldModel* world_model) : Skill(world_model)
 
     this->current_point = 0;
     this->is_path_planned = false;
+
+
+
+
+    //上下楼梯状态机初始化
+    //上楼梯: 全up -> 前up -> 后up  每个步骤之后前进一段距离
+    size_t id = 0;
+
+    using SR = FSM<LiftState>::StateResult;
+    FSM<LiftState>::StateNode lift_node;
+    LiftState Up_0 = {id++, 3};
+    LiftState Up_1 = {id++, 3};
+
+    LiftState Up_2 = {id++, 1};
+    LiftState Up_3 = {id++, 1};
+
+    LiftState Up_4 = {id++, 2};
+    LiftState Up_5 = {id++, 2};
+
+    //记录上楼梯的第一个状态;
+    this->up_first = Up_0;
+
+    //第一阶段
+    lift_node.onEnter = [Up_0, this]()
+    { 
+        std::cout<<"[LiftFSM] 执行上阶梯 状态: 0"<<Up_0.status_goal<<"\n";
+        ROS2ActionInfo::LIFT_CMD_INFO& cmd_info = this->world_model->lift_cmd_info;
+        //如果没有发送需求并且没有发送过 标记为需要发送
+        if(!cmd_info.need_send && !cmd_info.is_sent)
+        {
+            cmd_info.need_send = true;
+            cmd_info.status_goal = Up_0.status_goal;
+        } 
+    };
+    lift_node.onUpdate = [Up_0, this]()
+    {
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Success)
+        {
+            this->ResetLiftInfo();
+            return SR::DONE;
+        }
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Failed)
+        {
+            this->ResetLiftInfo();
+            return SR::FAILED;
+        } 
+
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_0, lift_node);
+    lift_node.onEnter = [Up_1](){ std::cout<<"[LiftFSM] 执行上阶梯 状态: 1"<<Up_1.status_goal<<"\n";};
+    lift_node.onUpdate = [this]()
+    {
+        if(this->MoveFoward()) return SR::DONE;
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_1, lift_node);
+    this->lift_up_fsm.AddTransition(Up_0, SR::DONE, Up_1);
+
+
+    //第二阶段
+    lift_node.onEnter = [Up_2, this]()
+    { 
+        std::cout<<"[LiftFSM] 执行上阶梯 状态: 2"<<Up_2.status_goal<<"\n";
+        ROS2ActionInfo::LIFT_CMD_INFO& cmd_info = this->world_model->lift_cmd_info;
+        //如果没有发送需求并且没有发送过 标记为需要发送
+        if(!cmd_info.need_send && !cmd_info.is_sent)
+        {
+            cmd_info.need_send = true;
+            cmd_info.status_goal = Up_2.status_goal;
+        } 
+    };
+    lift_node.onUpdate = [Up_2, this]()
+    {
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Success)
+        {
+            this->ResetLiftInfo();
+            return SR::DONE;
+        }
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Failed)
+        {
+            this->ResetLiftInfo();
+            return SR::FAILED;
+        } 
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_2, lift_node);
+    lift_node.onEnter = [Up_3](){ std::cout<<"[LiftFSM] 执行上阶梯 状态: 3"<<Up_3.status_goal<<"\n";};
+    lift_node.onUpdate = [this]()
+    {
+        if(this->MoveFoward()) return SR::DONE;
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_3, lift_node);
+    this->lift_up_fsm.AddTransition(Up_2, SR::DONE, Up_3);
+
+
+
+    //第三阶段
+    lift_node.onEnter = [Up_4, this]()
+    { 
+        std::cout<<"[LiftFSM] 执行上阶梯 状态: 4"<<Up_4.status_goal<<"\n";
+        ROS2ActionInfo::LIFT_CMD_INFO& cmd_info = this->world_model->lift_cmd_info;
+        //如果没有发送需求并且没有发送过 标记为需要发送
+        if(!cmd_info.need_send && !cmd_info.is_sent)
+        {
+            cmd_info.need_send = true;
+            cmd_info.status_goal = Up_4.status_goal;
+        } 
+    };
+    lift_node.onUpdate = [Up_4, this]()
+    {
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Success)
+        {
+            this->ResetLiftInfo();
+            return SR::DONE;
+        }
+        if(this->world_model->lift_cmd_info.state == ROS2ActionInfo::ActionState::Failed)
+        {
+            this->ResetLiftInfo();
+            return SR::FAILED;
+        } 
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_4, lift_node);
+    lift_node.onEnter = [Up_5](){ std::cout<<"[LiftFSM] 执行上阶梯 状态: 5"<<Up_5.status_goal<<"\n";};
+    lift_node.onUpdate = [this]()
+    {
+        if(this->MoveFoward()) return SR::DONE;
+        return SR::RUNNING;
+    };
+    this->lift_up_fsm.AddState(Up_5, lift_node);
+    this->lift_up_fsm.AddTransition(Up_4, SR::DONE, Up_5);
+
+    this->lift_up_fsm.AddTransition(Up_1, SR::DONE, Up_2);
+    this->lift_up_fsm.AddTransition(Up_3, SR::DONE, Up_4);
+    this->up_final = Up_5;
+
+
+
+
+
+
 }
 
 
@@ -224,6 +367,91 @@ bool SkillChassis::TurnTo(double target_yaw)
 
 
 
+bool SkillChassis::MoveFoward()
+{
+    this->world_model->cmd_v = 0.5;
+    this->world_model->cmd_w = 0.0;
+    this->move_foward_cnt++;
+
+    if(this->move_foward_cnt >= SkillChassis::MOVE_FOWARD_LIMIT)
+    {
+        this->world_model->cmd_v = 0.0;
+        this->move_foward_cnt = 0;
+        return true;
+    }
+
+    return false;
+}
+
+
+
+
+
+
+
+//上下楼梯
+bool SkillChassis::Lift(bool upward)
+{
+    using SR = FSM<LiftState>::StateResult; 
+
+    if(upward)
+    {
+        if(!this->is_lifting)
+        {
+            if(this->lift_up_fsm.Start(this->up_first))
+            this->is_lifting = true;
+        }
+
+        LiftState before = this->lift_up_fsm.GetCurrentState();
+        SR result = this->lift_up_fsm.Execute();
+
+        if(result == SR::FAILED)
+        {
+            std::cout<<"[Lift] Lift失败 未知错误\n";
+            return false;
+        }
+
+        if(result == SR::DONE && before.id == this->up_final.id)
+        {
+            //当最后一个状态也完成时 动作完成
+            std::cout<<"[Lift] Lift上楼成功\n";
+            this->FinishLift();
+            return true;
+        }
+
+        return false;
+    }
+
+
+    return true;
+}
+
+
+
+void SkillChassis::ResetLiftInfo()
+{
+    
+
+    this->world_model->lift_cmd_info.is_sent = false;
+    this->world_model->lift_cmd_info.need_send = false;
+    this->world_model->lift_cmd_info.status_goal = 0;
+    this->world_model->lift_cmd_info.state = ROS2ActionInfo::ActionState::Pend;
+    this->world_model->lift_cmd_info.running_time = 0;
+
+}
+
+
+void SkillChassis::FinishLift()
+{
+    this->Stop();
+    this->lift_up_fsm.Stop();
+    this->is_lifting = false;
+    this->move_foward_cnt = 0;
+    
+    this->ResetLiftInfo();
+
+}
+
 
 
 
@@ -231,6 +459,7 @@ void SkillChassis::Stop()
 {
     this->world_model->cmd_v = 0;
     this->world_model->cmd_w = 0;
+    this->FinishLift();
 
 }
 

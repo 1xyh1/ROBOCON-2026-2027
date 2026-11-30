@@ -34,6 +34,8 @@ void FetchAction::ResetAction()
     this->world_model->fetch_cmd_info.need_send = false;
     this->world_model->fetch_cmd_info.is_sent = false;
     this->world_model->fetch_cmd_info.state = ROS2ActionInfo::ActionState::Pend;
+    this->world_model->fetch_cmd_info.item = ItemType::None;
+    this->world_model->fetch_cmd_info.running_time = 0;
     
 }
 
@@ -48,6 +50,7 @@ void FetchAction::Start()
     
     this->world_model->fetch_cmd_info.item = this->require.item;
     this->world_model->fetch_cmd_info.need_send = true;
+    this->world_model->fetch_cmd_info.is_sent = false;
 
 
 }
