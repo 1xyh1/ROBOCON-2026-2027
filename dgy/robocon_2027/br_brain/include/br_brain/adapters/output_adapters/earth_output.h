@@ -16,12 +16,11 @@
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 
-#include "br_brain/action/fetch.hpp"
 
 #include "earth_block_msgs/action/command.hpp"
 
 using Earth = earth_block_msgs::action::Command;
-using GoalHandleFetch = rclcpp_action::Client<Earth>::GoalHandle;
+using GoalHandleEarth = rclcpp_action::Client<Earth>::GoalHandle;
 
 
 class EarthActionAdapter
@@ -35,7 +34,7 @@ private:
 
     WorldModel* world_model = nullptr;
     rclcpp_action::Client<Earth>::SharedPtr client;
-    GoalHandleFetch::SharedPtr goal_handle;
+    GoalHandleEarth::SharedPtr goal_handle;
     
 };
 

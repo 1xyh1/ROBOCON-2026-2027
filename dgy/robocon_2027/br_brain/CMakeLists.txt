@@ -21,6 +21,7 @@ find_package(yaml-cpp REQUIRED)
 #电控方面的依赖
 find_package(leg_msgs REQUIRED)
 find_package(earth_block_msgs REQUIRED)
+find_package(sky_block_msgs REQUIRED)
 
 
 
@@ -72,6 +73,7 @@ add_executable(main
 
         #抓取动作有关
         src/br_brain/action/earth/earth_action.cpp
+        src/br_brain/action/sky/sky_action.cpp
 
 
 
@@ -89,8 +91,9 @@ add_executable(main
     src/br_brain/adapters/input_adapters/sensor_input.cpp
     src/br_brain/adapters/input_adapters/referee_input.cpp
     src/br_brain/adapters/output_adapters/chassis_output.cpp
-    src/br_brain/adapters/output_adapters/earth_output.cpp
     src/br_brain/adapters/output_adapters/lift_output.cpp
+    src/br_brain/adapters/output_adapters/earth_output.cpp
+    src/br_brain/adapters/output_adapters/sky_output.cpp
   
 
 
@@ -112,6 +115,7 @@ ament_target_dependencies(main
 
     leg_msgs            #电控腿的消息
     earth_block_msgs    #电控抓取放置地块的消息
+    sky_block_msgs    #电控抓取放置天块/圣物的消息
 )
 
 

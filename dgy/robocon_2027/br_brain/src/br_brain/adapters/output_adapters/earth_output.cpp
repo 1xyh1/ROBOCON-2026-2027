@@ -57,13 +57,13 @@ void EarthActionAdapter::SendGoal(const ROS2ActionInfo::EARTH_CMD_INFO& cmd)
     this->world_model->earth_cmd_info.is_sent = true;
 
 
-    opt.goal_response_callback = [this](const GoalHandleFetch::SharedPtr& gh)
+    opt.goal_response_callback = [this](const GoalHandleEarth::SharedPtr& gh)
     {
         if(!gh)
         { 
             std::cout<<"goal被拒绝\n";
-            this->world_model->lift_cmd_info.need_send = false;
-            this->world_model->lift_cmd_info.is_sent = false;
+            this->world_model->earth_cmd_info.need_send = false;
+            this->world_model->earth_cmd_info.is_sent = false;
             return; 
         }
         this->goal_handle = gh;
@@ -74,7 +74,7 @@ void EarthActionAdapter::SendGoal(const ROS2ActionInfo::EARTH_CMD_INFO& cmd)
     
 
 
-    opt.result_callback = [this](const GoalHandleFetch::WrappedResult& r)
+    opt.result_callback = [this](const GoalHandleEarth::WrappedResult& r)
     {
         if(r.result)
         {

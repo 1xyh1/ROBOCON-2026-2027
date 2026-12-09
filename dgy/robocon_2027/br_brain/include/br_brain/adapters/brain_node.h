@@ -29,7 +29,7 @@
 #include "br_brain/adapters/output_adapters/chassis_output.h"
 #include "br_brain/adapters/output_adapters/lift_output.h"
 #include "br_brain/adapters/output_adapters/earth_output.h"
-
+#include "br_brain/adapters/output_adapters/sky_output.h"
 
 
 class BrainNode : public rclcpp::Node
@@ -51,6 +51,7 @@ private:
 
     ChassisOutputAdapter  chassis_out;
     EarthActionAdapter    earth_action;
+    SkyActionAdapter      sky_action;
     LiftActionAdapter     lift_action;
 
     rclcpp::TimerBase::SharedPtr timer;

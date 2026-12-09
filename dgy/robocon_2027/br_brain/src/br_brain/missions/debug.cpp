@@ -8,6 +8,7 @@
 
 
 #include "br_brain/action/earth/earth_action.h"
+#include "br_brain/action/sky/sky_action.h"
 
 #include "br_brain/skills/chassis/skill_chassis.h"
 
@@ -26,9 +27,15 @@ void Debug::Enter()
 {
     //测试抓取动作
 
-    EarthRequire earth_require = {0};
+    // EarthRequire earth_require = {0};
 
-    this->action_sequnce->AddAction(std::make_unique<EarthAction>(this->world_model, this->skill_layer, earth_require));
+    // this->action_sequnce->AddAction(std::make_unique<EarthAction>(this->world_model, this->skill_layer, earth_require));
+
+    SkyRequire sky_require = {1};
+
+    
+    this->action_sequnce->AddAction(std::make_unique<SkyAction>(this->world_model, this->skill_layer, sky_require));
+
 
 }
 

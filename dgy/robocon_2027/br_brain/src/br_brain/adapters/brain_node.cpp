@@ -21,6 +21,7 @@ BrainNode::BrainNode() : Node("br_brain_node")
     this->referee_in.Init(this, this->world_model.get());
     this->chassis_out.Init(this);
     this->earth_action.Init(this, this->world_model.get());
+    this->sky_action.Init(this, this->world_model.get());
     this->lift_action.Init(this, this->world_model.get());
 
 
@@ -46,6 +47,7 @@ void BrainNode::Tick()
 
     chassis_out.Publish(*world_model);   // 保持"仲裁后发布"的既有顺序
     earth_action.Sync();
+    sky_action.Sync();
     lift_action.Sync();
 
 

@@ -103,7 +103,7 @@ ActionState EarthAction::Execute()
 
     if(this->world_model->earth_cmd_info.state == ROS2ActionInfo::ActionState::Failed)
     {
-        std::cout<<"[FetchAction] 抓取动作failed 动作失败\n";
+        std::cout<<"[EarthAction] 抓取动作failed 动作失败\n";
         this->current_state = ActionState::FAILED;
         return ActionState::FAILED;
     }
@@ -112,7 +112,7 @@ ActionState EarthAction::Execute()
 
     if(this->world_model->earth_cmd_info.state == ROS2ActionInfo::ActionState::Success)
     {
-        std::cout<<"[FetchAction] 抓取动作完成\n";
+        std::cout<<"[EarthAction] 抓取动作完成\n";
         this->current_state = ActionState::DONE;
         return ActionState::DONE;
     }

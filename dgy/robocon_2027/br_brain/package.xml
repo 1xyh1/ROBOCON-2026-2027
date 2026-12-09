@@ -29,6 +29,7 @@
 
   <depend>leg_msgs</depend>
   <depend>earth_block_msgs</depend>
+  <depend>sky_block_msgs</depend>
 
   <export>
     <build_type>ament_cmake</build_type>
