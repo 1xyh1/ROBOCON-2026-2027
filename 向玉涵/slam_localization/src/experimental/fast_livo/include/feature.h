@@ -28,6 +28,7 @@ struct Feature
   int id_;
   FeatureType type_;     //!< Type can be corner or edgelet.
   cv::Mat img_;          //!< Image associated with the patch feature
+  std::shared_ptr<const ImgPyr> pyramid_;
   Vector2d px_;          //!< Coordinates in pixels on pyramid level 0.
   Vector3d f_;           //!< Unit-bearing vector of the patch feature.
   int level_;            //!< Image pyramid level where patch feature was extracted.

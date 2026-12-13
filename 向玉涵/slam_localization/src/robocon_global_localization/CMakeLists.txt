@@ -60,6 +60,11 @@ install(TARGETS robocon_pose_graph map_builder_node
 install(FILES third_party/fastlio2_ros2_pgo/LICENSE
   DESTINATION share/${PROJECT_NAME}/licenses/fastlio2_ros2_pgo)
 
+add_executable(subscribe_localization examples/subscribe_localization.cpp)
+target_compile_features(subscribe_localization PRIVATE cxx_std_17)
+ament_target_dependencies(subscribe_localization geometry_msgs nav_msgs rclcpp)
+install(TARGETS subscribe_localization RUNTIME DESTINATION lib/${PROJECT_NAME})
+
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(test_gicp_matcher test/test_gicp_matcher.cpp)

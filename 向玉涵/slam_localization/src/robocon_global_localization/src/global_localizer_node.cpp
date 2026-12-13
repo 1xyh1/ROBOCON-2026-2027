@@ -2,6 +2,7 @@
 #include "robocon_global_localization/global_search.hpp"
 
 #include <Eigen/Geometry>
+#include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <nav_msgs/msg/odometry.hpp>
 #include <pcl/io/pcd_io.h>
@@ -95,6 +96,9 @@ class GlobalLocalizer final : public rclcpp::Node {
     map_message.header.stamp = now();
     map_pub_->publish(map_message);
     quality_pub_ = create_publisher<Quality>("/localization/quality", 10);
+    if (publish_tf_) {
+      pose_pub_ = create_publisher<geometry_msgs::msg::PoseStamped>("/localization/pose", 10);
+    }
     tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
     odom_sub_ = create_subscription<nav_msgs::msg::Odometry>(
         "/Odometry", rclcpp::SensorDataQoS(),
@@ -569,24 +573,29 @@ class GlobalLocalizer final : public rclcpp::Node {
 
   void republish_committed_tf() {
     if (!publish_tf_) return;
-    bool lost = false;
+    const char *rejection = nullptr;
     {
       std::lock_guard<std::mutex> lock(data_mutex_);
       if (!committed_) return;
       if (!committed_fresh_locked()) {
-        committed_ = false;
-        lost = true;
+        rejection = "tracking_evidence_expired";
       } else {
-        // Validation and publication are atomic with respect to gate/epoch
-        // invalidation callbacks. No new wall-clock stamp is fabricated.
-        tf_broadcaster_->sendTransform(
-            tf_message(committed_map_from_odom_, latest_.scan->header.stamp));
+        try {
+          geometry_msgs::msg::PoseStamped message;
+          message.header = latest_.odom->header;
+          message.header.frame_id = "map";
+          message.pose = pose(committed_map_from_odom_ * matrix(latest_.odom->pose.pose));
+          // Both outputs use the same validated anchor and measured stamps.
+          tf_broadcaster_->sendTransform(
+              tf_message(committed_map_from_odom_, latest_.scan->header.stamp));
+          pose_pub_->publish(message);
+        } catch (const std::invalid_argument &) {
+          rejection = "invalid_odometry_pose";
+        }
       }
+      if (rejection) committed_ = false;
     }
-    if (lost) {
-      quality_pub_->publish(rejected_quality("tracking_evidence_expired", now()));
-      return;
-    }
+    if (rejection) quality_pub_->publish(rejected_quality(rejection, now()));
   }
 
   void refresh_localization() {
@@ -691,6 +700,7 @@ class GlobalLocalizer final : public rclcpp::Node {
   std::atomic<bool> busy_{false}, cancel_requested_{false};
   std::thread worker_;
   rclcpp::Publisher<Quality>::SharedPtr quality_pub_;
+  rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr pose_pub_;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr map_pub_;
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr scan_sub_;

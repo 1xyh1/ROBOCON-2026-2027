@@ -170,6 +170,8 @@ public:
   void dumpDataForColmap();
   double calculateNCC(float *ref_patch, float *cur_patch, int patch_size);
   int getBestSearchLevel(const Matrix2d &A_cur_ref, const int max_level);
+  bool warpReferencePyramid(const Matrix2d &A_cur_ref, const ImgPyr &pyramid,
+                            const V2D &px_ref, int search_level, float *patch) const;
   V3F getInterpolatedPixel(cv::Mat img, V2D pc);
   
   // void resetRvizDisplay();

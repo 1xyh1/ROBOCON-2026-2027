@@ -120,6 +120,24 @@ std::optional<LoopSearchResult> SimplePGO::collectLoop(bool wait)
         (!wait && m_pending_loop.wait_for(std::chrono::seconds(0)) != std::future_status::ready))
         return std::nullopt;
     auto result = m_pending_loop.get();
+    if (result.pair && !m_history_pairs.empty()) {
+        // The previous accepted cross-link already anchored this trajectory.
+        // Check the new edge against that odometry cycle before iSAM2 can deform the map.
+        const auto &loop = *result.pair;
+        const auto &target = m_key_poses[loop.target_id];
+        const auto &source = m_key_poses[loop.source_id];
+        const V3D measured_t = target.r_global * loop.t_offset + target.t_global;
+        const M3D measured_r = target.r_global * loop.r_offset;
+        const auto previous = m_history_pairs.back().second;
+        double travel = 0.0;
+        for (auto i = previous + 1; i <= loop.source_id; ++i)
+            travel += (m_key_poses[i].t_local - m_key_poses[i-1].t_local).norm();
+        // One map voxel plus the accumulated local motion budget since that anchor.
+        const double budget = m_config.submap_resolution + 0.01 * travel;
+        const double innovation = (measured_t-source.t_global).norm() +
+                                  2.0*Eigen::AngleAxisd(measured_r*source.r_global.transpose()).angle();
+        if (innovation > budget) return LoopSearchResult{{}, "inconsistent_odometry_cycle"};
+    }
     if (result.pair)
     {
         m_cache_pairs.push_back(*result.pair);

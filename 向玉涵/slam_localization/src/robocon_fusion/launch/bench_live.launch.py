@@ -41,7 +41,7 @@ def start(context):
              parameters=[{"xfer_format": 1, "multi_topic": 0, "data_src": 0, "publish_freq": 10.0,
                           "output_data_type": 0, "frame_id": "mid360_link",
                           "user_config_path": str(repo / "config/livox_mid360_mini_host.json")}]),
-        Node(package="robocon_time_alignment", executable="d435i_time_align_node", output="screen"),
+        Node(package="robocon_time_alignment", executable="d435i_color_time_align_node", output="screen"),
         Node(package="robocon_time_alignment", executable="mid360_stamp_monitor_node", output="screen",
              parameters=[{"ptp_utc_offset_s": 37}]),
         Node(package="robocon_time_alignment", executable="mid360_clock_query_node", output="screen",

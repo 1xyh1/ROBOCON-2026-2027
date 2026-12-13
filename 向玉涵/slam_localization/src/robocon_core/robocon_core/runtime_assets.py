@@ -16,6 +16,8 @@ from typing import Any
 
 import yaml
 
+from robocon_core.slam_profile import FUSION_FILES, FUSION_PROFILE
+
 
 LOCALIZATION_LIMITS = {
     "maximum_rmse_m": 0.08,
@@ -209,14 +211,27 @@ def localization_launch_assets(profile: RuntimeProfile) -> dict:
 
 def standalone_localization_arguments(folder: Path, config_dir: Path, state: Path, *,
                                       lio_config: Path | None = None,
-                                      livox_config: Path | None = None) -> dict[str, str]:
+                                      livox_config: Path | None = None,
+                                      fusion_config: Path | None = None) -> dict[str, str]:
     """Prepare the fixed-map arguments shared by direct launch and bag replay."""
     info = yaml.safe_load((folder / 'map.yaml').read_text(encoding='utf-8'))
     if info['frame'] != 'map' or info['up_axis'] != 'z':
         raise ValueError(f'{folder} must use the Z-up map frame')
     pcd = folder / info['pcd_file']
-    lio = lio_config or folder / 'fast_lio.yaml'
-    _validate_lio_config(lio)
+    if fusion_config is None:
+        lio = lio_config or folder / 'fast_lio.yaml'
+        if lio_config is None and not lio.is_file() and (folder / FUSION_PROFILE).is_dir():
+            profile = yaml.safe_load((config_dir / 'mapping_launch.yaml').read_text(encoding='utf-8'))
+            lio = config_dir / profile['config']
+        _validate_lio_config(lio)
+        calibration_id = 'lio-config-' + sha256(lio)[:16]
+        frontend_arguments = {'lio_config_file': str(lio)}
+    else:
+        digest = hashlib.sha256()
+        for name in FUSION_FILES:
+            digest.update(bytes.fromhex(sha256(fusion_config / name)))
+        calibration_id = 'livo-config-' + digest.hexdigest()[:16]
+        frontend_arguments = {'fast_livo2_config_dir': str(fusion_config)}
     if livox_config is None:
         livox_config = folder / 'livox.json'
         if not livox_config.is_file():
@@ -224,7 +239,7 @@ def standalone_localization_arguments(folder: Path, config_dir: Path, state: Pat
     network = json.loads(livox_config.read_bytes())
     parameters = {'global_localizer': {'ros__parameters': {
         'map_pcd': str(pcd), 'map_id': 'map-' + sha256(pcd)[:16],
-        'calibration_id': 'lio-config-' + sha256(lio)[:16], 'floor': 'ground',
+        'calibration_id': calibration_id, 'floor': 'ground',
         **LOCALIZATION_LIMITS,
     }}}
     state.mkdir(parents=True, exist_ok=True)
@@ -234,7 +249,7 @@ def standalone_localization_arguments(folder: Path, config_dir: Path, state: Pat
     return {
         'localization_config': runtime.name,
         'checkpoint_path': str(state / 'checkpoint.json'),
-        'lio_config_file': str(lio),
+        **frontend_arguments,
         'livox_config': str(livox_config),
         'mid360_ip': network['lidar_configs'][0]['ip'],
         'mid360_host_ip': network['MID360']['host_net_info']['cmd_data_ip'],

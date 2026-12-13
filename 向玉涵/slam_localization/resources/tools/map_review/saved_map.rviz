@@ -1,0 +1,95 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Global Options:
+    Background Color: 29; 34; 42
+    Fixed Frame: map
+    Frame Rate: 20
+  Transformation:
+    Current:
+      Class: rviz_common/Identity
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid (1 m)
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 40
+    Color: 90; 95; 105
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Saved static map
+    Enabled: true
+    Color Transformer: FlatColor
+    Color: 184; 199; 217
+    Alpha: 0.7
+    Position Transformer: XYZ
+    Style: Flat Squares
+    Size (m): 0.035
+    Decay Time: 0
+    Topic:
+      Value: /saved_map/cloud
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Class: rviz_default_plugins/Path
+    Name: FAST-LIO before graph (orange)
+    Enabled: true
+    Color: 255; 177; 72
+    Alpha: 1
+    Buffer Length: 1
+    Line Style: Billboards
+    Line Width: 0.035
+    Pose Style: None
+    Topic:
+      Value: /saved_map/fast_lio_path
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Class: rviz_default_plugins/Path
+    Name: Optimized path (green)
+    Enabled: true
+    Color: 55; 228; 138
+    Alpha: 1
+    Buffer Length: 1
+    Line Style: Billboards
+    Line Width: 0.025
+    Pose Style: None
+    Topic:
+      Value: /saved_map/optimized_path
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Start, end and accepted loops (blue)
+    Enabled: true
+    Topic:
+      Value: /saved_map/loop_geometry
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: <Fixed Frame>
+      Distance: 28
+      Pitch: 0.85
+      Yaw: 0.8
+      Focal Point: {X: 0, Y: 0, Z: 0}
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1280
+  Height: 800

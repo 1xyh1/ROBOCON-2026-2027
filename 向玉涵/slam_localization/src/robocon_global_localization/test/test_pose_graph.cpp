@@ -86,7 +86,8 @@ TEST(PoseGraph, CompetingIdenticalRoomsDoNotEnterTheGraph) {
   graph.smoothAndUpdate();
   ASSERT_TRUE(graph.addKeyPose(frame(scene, 1018, V3D(9, 0, 0))));
   graph.smoothAndUpdate();
-  ASSERT_TRUE(graph.addKeyPose(frame(scene, 1020, V3D(3, 0, 0))));
+  // Even a plausible local odometry seed near the first room must not hide its alias.
+  ASSERT_TRUE(graph.addKeyPose(frame(scene, 1020, V3D(0.10, 0, 0))));
   graph.smoothAndUpdate();
   graph.searchForLoopPairs();
   const auto result = graph.collectLoop(true);

@@ -1,0 +1,3 @@
+# false: FAST-LIO2 and MID-360 only. true: FAST-LIVO2 with MID-360 and D435i.
+# Applies to mapping, its optional recording, and fixed-map localization.
+use_fast_livo2: false

@@ -1,0 +1,70 @@
+{
+  "camera_serial": "camera-info:a376cbd67fc61176",
+  "serial_provenance": "CameraInfo fingerprint; device serial absent from ROS bags",
+  "camera_profile": "d435i",
+  "source_camera_info_sha256": "a376cbd67fc61176f246af44d6cad640d819cd9ef5cf714d2bbe6891fab243d5",
+  "factory_camera_info_sha256": "a376cbd67fc61176f246af44d6cad640d819cd9ef5cf714d2bbe6891fab243d5",
+  "board": {
+    "cols": 8,
+    "rows": 6,
+    "square_m": 0.06
+  },
+  "camera_info": {
+    "frame_id": "camera_color_optical_frame",
+    "width": 1920,
+    "height": 1080,
+    "distortion_model": "plumb_bob",
+    "k": [
+      1356.5259762112828,
+      0.0,
+      951.8821406129682,
+      0.0,
+      1360.1769742765466,
+      560.9880214291949,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "d": [
+      0.08091691469568045,
+      -0.12589244111450096,
+      0.0004287405455770945,
+      0.0024112666198805406,
+      0.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      1356.5259762112828,
+      0.0,
+      951.8821406129682,
+      0.0,
+      0.0,
+      1360.1769742765466,
+      560.9880214291949,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "binning_x": 0,
+    "binning_y": 0,
+    "roi": {
+      "x_offset": 0,
+      "y_offset": 0,
+      "width": 0,
+      "height": 0,
+      "do_rectify": false
+    }
+  }
+}

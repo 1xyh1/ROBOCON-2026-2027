@@ -68,17 +68,19 @@ class Mid360StampMonitorNode(Node):
         self._frame_count = 0
         self._reset_count = 0
         self._driver_clock = self._device_clock = None
+        self._pending_device_clock = None
         self._driver_received = self._last_lidar_received = None
         self._driver_epoch = self._device_powerup = None
         self._restart_required = False
-        self._evidence_was_valid = False
-        self._last_status_received = time.monotonic()
         self.create_subscription(String, "/livox/clock_packets", self._on_packet_clock, 10)
         self.create_subscription(String, "/livox/clock_device", self._on_device_clock, 10)
         self.create_timer(0.01, self._drain_pending)
         self.create_timer(0.1, self._heartbeat)
 
-    def _reset_epoch(self):
+    def _break_epoch(self):
+        if self._restart_required:
+            return
+        self._restart_required = True
         self._imu.times.clear()
         self._pending.clear()
         self._ages.clear()
@@ -96,36 +98,48 @@ class Mid360StampMonitorNode(Node):
             self._driver_clock = None
             self._heartbeat()
             return
-        if self._driver_epoch is not None and epoch != self._driver_epoch:
-            self._restart_required = True
-            self._reset_epoch()
+        if ((self._driver_epoch is not None and epoch != self._driver_epoch)
+                or fields.get("fusion_reset_required", False)):
+            self._break_epoch()
         self._driver_epoch = epoch
         self._driver_clock = fields
         self._driver_received = time.monotonic()
 
     def _on_device_clock(self, message):
+        now_ns = self.get_clock().now().nanoseconds
         try:
             fields = json.loads(message.data)
-            clock_evidence_reasons(None, fields, self.get_clock().now().nanoseconds,
+            clock_evidence_reasons(None, fields, now_ns,
                                    int(self.get_parameter("ptp_utc_offset_s").value))
             if fields.get("valid", False):
                 powerup = fields["powerup_count"]
                 if self._device_powerup is not None and powerup != self._device_powerup:
-                    self._restart_required = True
-                    self._reset_epoch()
+                    self._break_epoch()
                 self._device_powerup = powerup
         except (ValueError, KeyError, TypeError, AttributeError):
             self._device_clock = None
+            self._pending_device_clock = None
             self._heartbeat()
             return
-        self._device_clock = fields
+        if fields.get("valid", False) and fields["received_utc_ns"] > now_ns:
+            # Bag data can arrive one /clock tick before its acquisition time.
+            # Retain the previous sample subject to the normal freshness gates.
+            self._pending_device_clock = fields
+        else:
+            self._device_clock = fields
+            self._pending_device_clock = None
 
     def _clock_reasons(self):
+        now_ns = self.get_clock().now().nanoseconds
+        pending = self._pending_device_clock
+        if pending is not None and pending["received_utc_ns"] <= now_ns:
+            self._device_clock = pending
+            self._pending_device_clock = None
         driver = self._driver_clock
         if self._driver_received is None or time.monotonic() - self._driver_received > 0.5:
             driver = None
         reasons = clock_evidence_reasons(driver, self._device_clock,
-            self.get_clock().now().nanoseconds, int(self.get_parameter("ptp_utc_offset_s").value))
+            now_ns, int(self.get_parameter("ptp_utc_offset_s").value))
         if self._restart_required:
             reasons.append("clock_epoch_changed_restart_lio")
         return list(dict.fromkeys(reasons))
@@ -135,17 +149,14 @@ class Mid360StampMonitorNode(Node):
         if self._last_lidar_received is None or time.monotonic() - self._last_lidar_received > 0.3:
             reasons.append("lidar_stream_missing")
         if reasons:
-            if self._evidence_was_valid:
-                self._reset_epoch()
-            self._evidence_was_valid = False
+            # A missing sample closes the gate for the current frame. An epoch
+            # change requires evidence of a restart or a timestamp rollback.
             result = TimeAlignmentStatus()
             result.header.stamp = self.get_clock().now().to_msg()
             result.sensor, result.valid = "mid360_ptp_clock", False
             result.reset_count = self._reset_count
             result.detail = ",".join(reasons)
             self.status_publisher.publish(result)
-        else:
-            self._evidence_was_valid = True
 
     def _on_imu(self, message: Imu) -> None:
         self._imu.add(self._header_seconds(message.header))
@@ -159,8 +170,7 @@ class Mid360StampMonitorNode(Node):
         reasons: list[str] = []
 
         if self._last_lidar_s is not None and lidar_s <= self._last_lidar_s:
-            self._reset_epoch()
-            self._restart_required = True
+            self._break_epoch()
             reasons.append("lidar_stamp_not_monotonic")
         self._last_lidar_s = lidar_s
         if abs(header_s - lidar_s) > 1e-6:

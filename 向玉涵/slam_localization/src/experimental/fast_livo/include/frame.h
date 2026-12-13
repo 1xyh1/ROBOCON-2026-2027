@@ -14,6 +14,7 @@ which is included as part of this source code package.
 #define LIVO_FRAME_H_
 
 #include <boost/noncopyable.hpp>
+#include <memory>
 #include <vikit/abstract_camera.h>
 
 class VisualPoint;
@@ -34,9 +35,10 @@ public:
   SE3<double> T_f_w_;                //!< Transform (f)rame from (w)orld.
   SE3<double> T_f_w_prior_;          //!< Transform (f)rame from (w)orld provided by the IMU prior.
   cv::Mat img_;              //!< Image of the frame.
+  std::shared_ptr<ImgPyr> pyramid_;
   Features fts_;             //!< List of features in the image.
 
-  Frame(vk::AbstractCamera *cam, const cv::Mat &img);
+  Frame(vk::AbstractCamera *cam, const cv::Mat &img, int levels = 1);
   ~Frame();
 
   /// Initialize new frame and create image pyramid.

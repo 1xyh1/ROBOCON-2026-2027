@@ -76,22 +76,30 @@ class VisualUpdateAccumulator:
     pattern = re.compile(
         r"Retrieve \d+ points from visual sparse map|"
         r"\[ROBOCON_VIO\] level=(\d+) iteration=(\d+) measurements=(\d+) accepted=1 "
-        r"hessian_trace=([-+\deE.]+) translation_step_m=([-+\deE.]+) rotation_step_rad=([-+\deE.]+)"
+        r"hessian_trace=([-+\deE.]+) translation_step_m=([-+\deE.]+) rotation_step_rad=([-+\deE.]+)|"
+        r"\[ROBOCON_VIO_FRAME\] committed=([01])"
     )
 
     def __init__(self) -> None:
         self._instrumented = False
         self._iterations = self._frames = self._information_frames = self._measurements = 0
         self._frame_updated = self._frame_informed = False
+        self._decisions = self._committed = self._committed_informed = 0
         self._translation_max = self._rotation_max = None
 
     def feed(self, text: str) -> None:
         self._instrumented |= "[ROBOCON_VIO]" in text
         for match in self.pattern.finditer(text):
+            if match[7] is not None:
+                self._decisions += 1
+                if match[7] == "1":
+                    self._committed += 1
+                    self._committed_informed += int(self._frame_informed)
+                continue
             if match.group(1) is None:
                 self._frame_updated = self._frame_informed = False
                 continue
-            _, _, measurements, information, translation, rotation = match.groups()
+            _, _, measurements, information, translation, rotation = match.groups()[:6]
             self._iterations += 1
             self._measurements += int(measurements)
             if not self._frame_updated:
@@ -109,8 +117,10 @@ class VisualUpdateAccumulator:
         return {
             "instrumented": self._instrumented,
             "accepted_update_iterations": self._iterations,
-            "frames_with_accepted_update": self._frames,
-            "frames_with_nonzero_image_information": self._information_frames,
+            "frames_with_accepted_update": self._committed if self._decisions else self._frames,
+            "frames_with_nonzero_image_information": self._committed_informed if self._decisions else self._information_frames,
+            "frame_commit_decisions": self._decisions,
+            "frames_with_accepted_iteration": self._frames,
             "accepted_pixel_measurements_over_iterations": self._measurements,
             "max_translation_step_m": self._translation_max,
             "max_rotation_step_rad": self._rotation_max,

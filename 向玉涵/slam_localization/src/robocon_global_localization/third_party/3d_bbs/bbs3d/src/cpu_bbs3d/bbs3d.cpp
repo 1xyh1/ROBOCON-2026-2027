@@ -1,6 +1,8 @@
 #include <cpu_bbs3d/voxelmaps.hpp>
 #include <cpu_bbs3d/bbs3d.hpp>
 #include <cmath>
+#include <array>
+#include <map>
 
 namespace cpu {
 BBS3D::BBS3D()
@@ -31,10 +33,30 @@ void BBS3D::set_tar_points(const std::vector<Eigen::Vector3d>& points, double mi
 }
 
 void BBS3D::set_src_points(const std::vector<Eigen::Vector3d>& points) {
-  src_points_.clear();
-  src_points_.shrink_to_fit();
-  src_points_.resize(points.size());
-  std::copy(points.begin(), points.end(), src_points_.begin());
+  src_points_ = points;
+}
+
+void BBS3D::restrict_to_revisits(const std::vector<Eigen::Vector3d>& positions, double radius) {
+  const auto &resolutions = voxelmaps_ptr_->voxelmaps_res_;
+  revisit_cells_.assign(resolutions.size(), {});
+  for (std::size_t level = 0; level < resolutions.size(); ++level) {
+    const double width = resolutions[level];
+    // Finer children inherit the selected cells. Including a whole boundary
+    // cell permits starts between historical poses and beyond the nominal radius.
+    if (width < radius / 2.0) continue;
+    for (const auto &p : positions) {
+      const Eigen::Vector3i lo = ((p.array() - radius) / width).floor().cast<int>();
+      const Eigen::Vector3i hi = ((p.array() + radius) / width).floor().cast<int>();
+      for (int x = lo.x(); x <= hi.x(); ++x)
+        for (int y = lo.y(); y <= hi.y(); ++y)
+          for (int z = lo.z(); z <= hi.z(); ++z) revisit_cells_[level].insert({x,y,z});
+    }
+  }
+}
+
+bool BBS3D::allowed_translation(const DiscreteTransformation<double>& pose) const {
+  return revisit_cells_.empty() || revisit_cells_[pose.level].empty() ||
+         revisit_cells_[pose.level].count({pose.x, pose.y, pose.z});
 }
 
 void BBS3D::set_trans_search_range(const std::vector<Eigen::Vector3d>& points) {
@@ -132,43 +154,29 @@ std::vector<DiscreteTransformation<double>> BBS3D::create_init_transset(const An
   return transset;
 }
 
-void BBS3D::calc_score(
-  DiscreteTransformation<double>& trans,
-  const double trans_res,
-  const Eigen::Vector3d& rpy_res,
-  const Eigen::Vector3d& min_rpy,
-  const std::vector<Eigen::Vector4i>& buckets,
-  const int max_bucket_scan_count,
-  const std::vector<Eigen::Vector3d>& points) {
-  const int num_buckets = buckets.size();
-  const double inv_res = 1.0 / trans_res;
-  Eigen::Transform<double, 3, Eigen::Affine> transform;
-  transform = trans.create_matrix(trans_res, rpy_res, min_rpy);
+namespace {
+using WeightedScan = std::vector<Eigen::Vector4i>;
 
-  for (int i = 0; i < points.size(); i++) {
-    const Eigen::Vector3d transed_point = transform * points[i];
-    const Eigen::Vector3i coord = (transed_point.array() * inv_res).floor().cast<int>();
-    const std::uint32_t hash = (static_cast<std::uint32_t>(coord[0]) * 73856093u) ^
-                               (static_cast<std::uint32_t>(coord[1]) * 19349669u) ^
-                               (static_cast<std::uint32_t>(coord[2]) * 83492791u);
-
-    for (int j = 0; j < max_bucket_scan_count; j++) {
-      const std::uint32_t bucket_index = (hash + j) % num_buckets;
-      const Eigen::Vector4i& bucket = buckets[bucket_index];
-
-      if (bucket.w() == 0) {
-        break;
-      }
-      
-      if (bucket.x() != coord.x() || bucket.y() != coord.y() || bucket.z() != coord.z()) {
-        continue;
-      }
-
-      trans.score++;
-      break;
-    }
+WeightedScan rotated_voxels(const std::vector<Eigen::Vector3d> &scan,
+                            const Eigen::Matrix3d &rotation, double resolution) {
+  std::vector<std::array<int, 3>> cells;
+  cells.reserve(scan.size());
+  for (const auto &p : scan) {
+    const Eigen::Vector3i v = ((rotation * p).array() / resolution).floor().cast<int>();
+    cells.push_back({v.x(), v.y(), v.z()});
   }
+  std::sort(cells.begin(), cells.end());
+  WeightedScan weighted;
+  for (std::size_t begin = 0; begin < cells.size();) {
+    auto end = begin + 1;
+    while (end < cells.size() && cells[end] == cells[begin]) ++end;
+    const auto &v = cells[begin];
+    weighted.emplace_back(v[0], v[1], v[2], static_cast<int>(end - begin));
+    begin = end;
+  }
+  return weighted;
 }
+}  // namespace
 
 void BBS3D::localize() {
   // Calc localize time limit
@@ -182,27 +190,50 @@ void BBS3D::localize() {
   std::vector<std::pair<int, Eigen::Matrix4d>> candidates;
   const int score_margin = static_cast<int>(std::ceil(src_points_.size() * 0.05));
   double scan_radius = 0.0;
-  for (const auto &point : src_points_) scan_radius = std::max(scan_radius, point.norm());
+  for (const auto &point : src_points_) scan_radius += point.squaredNorm();
+  scan_radius = std::sqrt(scan_radius / src_points_.size());
   const int score_threshold = std::floor(src_points_.size() * score_threshold_percentage_);
   int best_score = score_threshold;
   DiscreteTransformation<double> best_trans(best_score);
 
   // Preapre initial transset
-  const int max_bucket_scan_count = voxelmaps_ptr_->get_max_bucket_scan_count();
   const int max_level = voxelmaps_ptr_->get_max_level();
   std::vector<AngularInfo> ang_info_vec(max_level + 1);
   calc_angular_info(ang_info_vec);
   auto init_transset = create_init_transset(ang_info_vec[max_level]);
+  auto remove_unvisited = [&](auto &batch) {
+    if (!revisit_cells_.empty()) batch.erase(std::remove_if(batch.begin(), batch.end(),
+        [&](const auto &pose) { return !allowed_translation(pose); }), batch.end());
+  };
+  remove_unvisited(init_transset);
 
-  // Calc initial transset scores
-  const auto& top_buckets = voxelmaps_ptr_->multi_buckets_[max_level];
-  double init_trans_res = voxelmaps_ptr_->voxelmaps_res_[max_level];
-  const Eigen::Vector3d& rpy_res = ang_info_vec[max_level].rpy_res;
-  const Eigen::Vector3d& min_rpy = ang_info_vec[max_level].min_rpy;
-#pragma omp parallel for num_threads(num_threads_)
-  for (int i = 0; i < init_transset.size(); i++) {
-    calc_score(init_transset[i], init_trans_res, rpy_res, min_rpy, top_buckets, max_bucket_scan_count, src_points_);
-  }
+  // Translation candidates differ by integer voxel offsets. Rotate and quantize
+  // once per orientation; a collapsed cell retains every original point vote.
+  std::map<std::array<int, 4>, WeightedScan> rotations;
+  auto score_batch = [&](std::vector<DiscreteTransformation<double>> &batch, int level) {
+    const auto &angles = ang_info_vec[level];
+    std::vector<const WeightedScan *> scans;
+    scans.reserve(batch.size());
+    for (auto &candidate : batch) {
+      auto [it, inserted] = rotations.try_emplace({level, candidate.roll, candidate.pitch, candidate.yaw});
+      if (inserted) {
+        const Eigen::Matrix3d rotation = candidate.create_matrix(1.0, angles.rpy_res, angles.min_rpy).block<3,3>(0,0);
+        it->second = rotated_voxels(src_points_, rotation, voxelmaps_ptr_->voxelmaps_res_[level]);
+      }
+      scans.push_back(&it->second);
+    }
+    const auto &grid = voxelmaps_ptr_->levels_[level];
+#pragma omp parallel for num_threads(num_threads_) if(num_threads_ > 1 && batch.size() >= 8u * num_threads_)
+    for (std::size_t i = 0; i < batch.size(); ++i) {
+      auto &candidate = batch[i];
+      const Eigen::Vector3i offset(candidate.x, candidate.y, candidate.z);
+      int hits = 0;
+      for (const auto &cell : *scans[i])
+        if (grid.contains(cell.head<3>() + offset)) hits += cell.w();
+      candidate.score = hits;
+    }
+  };
+  score_batch(init_transset, max_level);
 
   std::priority_queue<DiscreteTransformation<double>> trans_queue(init_transset.begin(), init_transset.end());
 
@@ -217,7 +248,7 @@ void BBS3D::localize() {
 
     // pruning
     if (trans.score < std::max(score_threshold, best_score - score_margin)) {
-      continue;
+      break;  // All remaining bounds in the max-heap are at most this one.
     }
 
     if (trans.is_leaf()) {
@@ -245,17 +276,10 @@ void BBS3D::localize() {
     } else {
       const int child_level = trans.level - 1;
       const Eigen::Vector3i& num_division = ang_info_vec[child_level].num_division;
-      const Eigen::Vector3d& rpy_res = ang_info_vec[child_level].rpy_res;
-      const Eigen::Vector3d& min_rpy = ang_info_vec[child_level].min_rpy;
       auto children = trans.branch(child_level, static_cast<int>(v_rate_), num_division);
+      remove_unvisited(children);
 
-      const auto& buckets = voxelmaps_ptr_->multi_buckets_[child_level];
-      double trans_res = voxelmaps_ptr_->voxelmaps_res_[child_level];
-
-#pragma omp parallel for num_threads(num_threads_)
-      for (int i = 0; i < children.size(); i++) {
-        calc_score(children[i], trans_res, rpy_res, min_rpy, buckets, max_bucket_scan_count, src_points_);
-      }
+      score_batch(children, child_level);
 
       for (const auto& child : children) {
         // pruning

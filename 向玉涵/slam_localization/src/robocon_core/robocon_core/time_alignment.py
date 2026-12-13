@@ -199,18 +199,23 @@ class RealSenseFrameClock:
         self.maximum_future_s = maximum_future_s
         self.maximum_color_depth_delta_s = maximum_color_depth_delta_s
         self._domain: str | None = None
-        self._last_times: tuple[float, float] | None = None
+        self._last_times: tuple[float, ...] | None = None
         self._ages: deque[float] = deque(maxlen=300)
         self._sample_count = 0
 
+    def update_color(self, color_s: float, color_domain: str, host_receive_s: float) -> FrameClockResult:
+        return self.update(color_s, None, color_domain, None, host_receive_s)
+
     def update(
-        self, color_s: float, depth_s: float, color_domain: str,
-        depth_domain: str, host_receive_s: float,
+        self, color_s: float, depth_s: float | None, color_domain: str,
+        depth_domain: str | None, host_receive_s: float,
     ) -> FrameClockResult:
         fit = self.mapper.fit
-        if not np.isfinite([color_s, depth_s, host_receive_s]).all():
+        frame_times = (color_s,) if depth_s is None else (color_s, depth_s)
+        if not np.isfinite([*frame_times, host_receive_s]).all():
             return FrameClockResult(False, None, None, "non_finite_timestamp", fit)
-        if color_domain not in {"hardware_clock", "system_time", "global_time"} or depth_domain != color_domain:
+        if (color_domain not in {"hardware_clock", "system_time", "global_time"}
+                or (depth_s is not None and depth_domain != color_domain)):
             return FrameClockResult(False, None, None, "clock_domain_mismatch", fit)
         if self._domain != color_domain:
             if self._domain is not None:
@@ -220,13 +225,13 @@ class RealSenseFrameClock:
             self._ages.clear()
             self._sample_count = 0
         previous = self._last_times
-        self._last_times = (color_s, depth_s)
+        self._last_times = frame_times
         self._sample_count += 1
-        if previous is not None and (color_s <= previous[0] or depth_s <= previous[1]):
+        if previous is not None and any(current <= last for current, last in zip(frame_times, previous)):
             self.mapper.reset()
             self._ages.clear()
             return FrameClockResult(False, None, None, "frame_clock_not_monotonic", self.mapper.fit)
-        if abs(depth_s - color_s) > self.maximum_color_depth_delta_s:
+        if depth_s is not None and abs(depth_s - color_s) > self.maximum_color_depth_delta_s:
             return FrameClockResult(False, None, None, "color_depth_delta", fit)
 
         if color_domain == "hardware_clock":
@@ -234,14 +239,14 @@ class RealSenseFrameClock:
             if not fit.valid:
                 return FrameClockResult(False, None, None, fit.reason, fit)
             color_time = self.mapper.map_to_host(color_s)
-            depth_time = self.mapper.map_to_host(depth_s)
+            depth_time = self.mapper.map_to_host(depth_s) if depth_s is not None else None
             if not self.calibration_verified:
                 return FrameClockResult(False, color_time, depth_time, "hardware_offset_not_calibrated", fit)
         else:
             # SDK global_time/system_time already uses the host epoch. Never
             # replace it with a fit to USB/ROS callback arrival timestamps.
             color_time = color_s + self.mapper.fixed_offset_s
-            depth_time = depth_s + self.mapper.fixed_offset_s
+            depth_time = depth_s + self.mapper.fixed_offset_s if depth_s is not None else None
             self._ages.append(host_receive_s - color_time)
             ages = np.asarray(self._ages)
             fit = ClockFit(
@@ -255,7 +260,9 @@ class RealSenseFrameClock:
             if color_domain == "system_time" and not self.calibration_verified:
                 return FrameClockResult(False, color_time, depth_time, "system_time_capture_not_verified", fit)
 
-        ages = [host_receive_s - color_time, host_receive_s - depth_time]
+        ages = [host_receive_s - color_time]
+        if depth_time is not None:
+            ages.append(host_receive_s - depth_time)
         reason = "ok:" + color_domain
         if max(ages) > self.maximum_age_s:
             reason = "frame_stamp_stale"

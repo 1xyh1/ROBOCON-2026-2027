@@ -32,6 +32,7 @@ class LIVMapper
 public:
   std::string odom_frame = "livo_odom", body_frame = "livo_mid360_imu";
   bool publish_tf = false;
+  std::shared_ptr<tf2_ros::TransformBroadcaster> odom_broadcaster;
   LIVMapper(rclcpp::Node::SharedPtr &node, std::string node_name);
   ~LIVMapper();
   void initializeSubscribersAndPublishers(rclcpp::Node::SharedPtr &nh, image_transport::ImageTransport &it_);
@@ -178,6 +179,8 @@ public:
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudEffect;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudMap;
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr pubOdomAftMapped;
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubBodyCloud;
+  sensor_msgs::msg::PointCloud2 body_cloud_at_image;
   rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr pubPath;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudDyn;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudDynRmed;

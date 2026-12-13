@@ -25,9 +25,10 @@ class MapBuilder final : public rclcpp::Node {
  public:
   MapBuilder() : Node("map_builder") {
     output_ = declare_parameter<std::string>("output_dir");
+    frontend_name_ = declare_parameter<std::string>("frontend_name", "FAST-LIO2");
     if (output_.empty()) throw std::invalid_argument("output_dir is required");
     const auto origin = declare_parameter<std::vector<double>>("lidar_origin_body");
-    if (origin.size() != 3) throw std::invalid_argument("lidar_origin_body must contain FAST-LIO's extrinsic_T");
+    if (origin.size() != 3) throw std::invalid_argument("lidar_origin_body must contain the frontend's extrinsic_T");
     lidar_origin_body_ = Eigen::Map<const V3D>(origin.data());
     if (!lidar_origin_body_.allFinite()) throw std::invalid_argument("invalid lidar_origin_body");
     Config config;
@@ -107,7 +108,7 @@ class MapBuilder final : public rclcpp::Node {
       const Eigen::Quaterniond q(p.orientation.w, p.orientation.x, p.orientation.y, p.orientation.z);
       const Eigen::Vector3d translation(p.position.x, p.position.y, p.position.z);
       if (!translation.allFinite() || !std::isfinite(q.norm()) || std::abs(q.norm() - 1.0) > 0.02) {
-        throw std::runtime_error("invalid FAST-LIO pose");
+        throw std::runtime_error("invalid frontend pose");
       }
       if (!gravity_ready_) {
         if (accelerations_.size() < 20) return;
@@ -251,7 +252,7 @@ class MapBuilder final : public rclcpp::Node {
     metadata.exceptions(std::ios::failbit | std::ios::badbit);
     metadata << "frame: map\nup_axis: z\npcd_file: map.pcd\nkeyframes: " << keys.size()
              << "\nloops: " << graph_->historyPairs().size()
-             << "\nmethod: FAST-LIO2 + 3D-BBS + GICP + GTSAM iSAM2\n"
+             << "\nmethod: " << frontend_name_ << " + 3D-BBS + GICP + GTSAM iSAM2\n"
              << "loop_attempts: " << loop_attempts_ << "\n"
              << "loop_pairs:";
     if (graph_->historyPairs().empty()) metadata << " []";
@@ -280,6 +281,7 @@ class MapBuilder final : public rclcpp::Node {
 
   static constexpr float map_resolution_ = 0.10f;
   std::string output_;
+  std::string frontend_name_;
   V3D lidar_origin_body_;
   std::vector<MapObservation> observations_;
   int64_t last_observation_stamp_ = 0;

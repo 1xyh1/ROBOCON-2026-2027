@@ -1,8 +1,8 @@
 map_dir: map
 # Leave empty to name each new map by timestamp.
 map_name: ""
-record: false
-rviz: false
+record: true
+rviz: true
 
 # File names resolve under config/. Absolute paths also work.
 config: mid360_b3.yaml

@@ -13,6 +13,7 @@ which is included as part of this source code package.
 #include "vio.h"
 
 using namespace Eigen;
+namespace { constexpr int max_search_level = 2; }
 VIOManager::VIOManager(double size) : voxel_size(size) {}
 
 VIOManager::~VIOManager()
@@ -297,6 +298,26 @@ void VIOManager::warpAffine(const Matrix2d &A_cur_ref, const cv::Mat &img_ref, c
         patch_ptr[patch_size_total * pyramid_level + y * patch_size + x] = (float)vk::interpolateMat_8u(img_ref, px[0], px[1]);
     }
   }
+}
+
+bool VIOManager::warpReferencePyramid(const Matrix2d &A_cur_ref, const ImgPyr &pyramid,
+                                      const V2D &px_ref, int search_level, float *patch) const
+{
+  if (!A_cur_ref.allFinite() || A_cur_ref.determinant() <= 0.0) return false;
+  const Matrix2d ref_from_cur = A_cur_ref.inverse() * (1 << search_level);
+  for (int level = 0; level < patch_pyrimid_level; ++level)
+  {
+    const cv::Mat &image = pyramid[level];
+    const V2D center = px_ref / (1 << level);
+    for (int y = 0; y < patch_size; ++y)
+      for (int x = 0; x < patch_size; ++x)
+      {
+        const V2D p = center + ref_from_cur * V2D(x - patch_size_half, y - patch_size_half);
+        if (!(p.x() >= 0 && p.y() >= 0 && p.x() < image.cols - 1 && p.y() < image.rows - 1)) return false;
+        *patch++ = vk::interpolateMat_8u(image, p.x(), p.y());
+      }
+  }
+  return true;
 }
 
 int VIOManager::getBestSearchLevel(const Matrix2d &A_cur_ref, const int max_level)
@@ -676,7 +697,7 @@ void VIOManager::retrieveFromVisualSparseMap(cv::Mat img, vector<pointWithVar> &
 
         getWarpMatrixAffineHomography(*cam, ref_ftr->px_, pf, norm_vec, T_cur_ref, 0, A_cur_ref_zero);
 
-        search_level = getBestSearchLevel(A_cur_ref_zero, 2);
+        search_level = getBestSearchLevel(A_cur_ref_zero, max_search_level);
       }
       else
       {
@@ -691,7 +712,7 @@ void VIOManager::retrieveFromVisualSparseMap(cv::Mat img, vector<pointWithVar> &
           getWarpMatrixAffine(*cam, ref_ftr->px_, ref_ftr->f_, (ref_ftr->pos() - pt->pos_).norm(), new_frame_->T_f_w_ * ref_ftr->T_f_w_.inverse(),
                               ref_ftr->level_, 0, patch_size_half, A_cur_ref_zero);
 
-          search_level = getBestSearchLevel(A_cur_ref_zero, 2);
+          search_level = getBestSearchLevel(A_cur_ref_zero, max_search_level);
 
           Warp *ot = new Warp(search_level, A_cur_ref_zero);
           warp_map[ref_ftr->id_] = ot;
@@ -701,12 +722,22 @@ void VIOManager::retrieveFromVisualSparseMap(cv::Mat img, vector<pointWithVar> &
 
       // t_1 = omp_get_wtime();
 
-      for (int pyramid_level = 0; pyramid_level <= patch_pyrimid_level - 1; pyramid_level++)
+      if (inverse_composition_en)
       {
-        warpAffine(A_cur_ref_zero, ref_ftr->img_, ref_ftr->px_, ref_ftr->level_, search_level, pyramid_level, patch_size_half, patch_wrap.data());
+        for (int level = 0; level < patch_pyrimid_level; ++level)
+          warpAffine(A_cur_ref_zero, ref_ftr->img_, ref_ftr->px_, ref_ftr->level_, search_level, level, patch_size_half, patch_wrap.data());
+        getImagePatch(img, pc, patch_buffer.data(), 0);
       }
-
-      getImagePatch(img, pc, patch_buffer.data(), 0);
+      else
+      {
+        if (!warpReferencePyramid(A_cur_ref_zero, *ref_ftr->pyramid_, ref_ftr->px_, search_level, patch_wrap.data())) continue;
+        const cv::Mat &current = (*new_frame_->pyramid_)[search_level];
+        const V2D center = pc / (1 << search_level);
+        for (int y = 0; y < patch_size; ++y)
+          for (int x = 0; x < patch_size; ++x)
+            patch_buffer[y * patch_size + x] = vk::interpolateMat_8u(current, center.x() + x - patch_size_half,
+                                                                    center.y() + y - patch_size_half);
+      }
 
       float error = 0.0;
       for (int ind = 0; ind < patch_size_total; ind++)
@@ -763,6 +794,26 @@ void VIOManager::computeJacobianAndUpdateEKF(cv::Mat img)
     else
       updateState(img, level);
   }
+  if (!inverse_composition_en)
+  {
+    // LiDAR and vision update the same image-time pose. Even when the image is
+    // informative, the covariance of its correction is bounded by the prior.
+    const Eigen::Matrix<double, 6, 1> delta = (*state - *state_propagat).head<6>();
+    const auto prior_pose = state_propagat->cov.topLeftCorner<6, 6>();
+    const double squared_distance = delta.dot(prior_pose.ldlt().solve(delta));
+    constexpr double chi_square_6d_99_percent = 16.81189383;
+    const bool consistent = squared_distance >= 0.0 && squared_distance <= chi_square_6d_99_percent;
+    printf("[ROBOCON_VIO_FRAME] committed=%d pose_d2=%.9g translation_m=%.9g rotation_rad=%.9g\n",
+           consistent && !G.isZero(0), squared_distance, delta.tail<3>().norm(), delta.head<3>().norm());
+    if (!consistent)
+    {
+      *state = *state_propagat;
+      G.setZero();
+      visual_submap->errors = visual_submap->propa_errors;
+      updateFrameState(*state);
+      return;
+    }
+  }
   state->cov = (state->cov - G * state->cov).eval();
   state->cov = (0.5 * (state->cov + state->cov.transpose())).eval();
   updateFrameState(*state);
@@ -817,6 +868,7 @@ void VIOManager::generateVisualMapPoints(cv::Mat img, vector<pointWithVar> &pg)
       Vector3d f = cam->cam2world(pc);
       Feature *ftr_new = new Feature(pt_new, patch, pc, f, new_frame_->T_f_w_, 0);
       ftr_new->img_ = img;
+      ftr_new->pyramid_ = new_frame_->pyramid_;
       ftr_new->id_ = new_frame_->id_;
       ftr_new->inv_expo_time_ = state->inv_expo_time;
 
@@ -867,7 +919,8 @@ void VIOManager::updateVisualMapPoints(cv::Mat img)
     bool add_flag = false;
     // TODO: condition: distance and view_angle
     // Step 1: time
-    Feature *last_feature = pt->obs_.back();
+    // addFrameRef inserts the newest observation at the front.
+    Feature *last_feature = pt->obs_.front();
     // if(new_frame_->id_ >= last_feature->id_ + 10) add_flag = true; // 10
 
     // Step 2: delta_pose
@@ -899,6 +952,7 @@ void VIOManager::updateVisualMapPoints(cv::Mat img)
       Vector3d f = cam->cam2world(pc);
       Feature *ftr_new = new Feature(pt, patch_temp, pc, f, new_frame_->T_f_w_, visual_submap->search_levels[i]);
       ftr_new->img_ = img;
+      ftr_new->pyramid_ = new_frame_->pyramid_;
       ftr_new->id_ = new_frame_->id_;
       ftr_new->inv_expo_time_ = state->inv_expo_time;
       pt->addFrameRef(ftr_new);
@@ -1486,23 +1540,21 @@ void VIOManager::updateState(cv::Mat img, int level)
       if (pf.z() <= 0.0) continue;
       V2D pc = cam->world2cam(pf);
       // The gradient stencil extends one scaled pixel beyond the patch.
-      const int lower = (patch_size_half + 1) * scale;
-      const int upper = (patch_size - patch_size_half + 1) * scale;
-      if (!pc.allFinite() || pc.x() < lower || pc.y() < lower ||
-          pc.x() >= width - upper || pc.y() >= height - upper) continue;
+      const cv::Mat &current = (*new_frame_->pyramid_)[pyramid_level];
+      const V2D center = pc / scale;
+      const int lower = patch_size_half + 1;
+      const int upper = patch_size - patch_size_half + 1;
+      if (!(center.x() >= lower && center.y() >= lower &&
+            center.x() < current.cols - upper && center.y() < current.rows - upper)) continue;
 
       computeProjectionJacobian(pf, Jdpi);
       M3D p_hat;
       p_hat << SKEW_SYM_MATRX(pf);
 
-      float u_ref = pc[0];
-      float v_ref = pc[1];
-      int u_ref_i = floorf(pc[0] / scale) * scale;
-      int v_ref_i = floorf(pc[1] / scale) * scale;
-      if (u_ref_i < lower || v_ref_i < lower ||
-          u_ref_i + upper >= width || v_ref_i + upper >= height) continue;
-      float subpix_u_ref = (u_ref - u_ref_i) / scale;
-      float subpix_v_ref = (v_ref - v_ref_i) / scale;
+      const int u_ref_i = static_cast<int>(center.x());
+      const int v_ref_i = static_cast<int>(center.y());
+      float subpix_u_ref = center.x() - u_ref_i;
+      float subpix_v_ref = center.y() - v_ref_i;
       float w_ref_tl = (1.0 - subpix_u_ref) * (1.0 - subpix_v_ref);
       float w_ref_tr = subpix_u_ref * (1.0 - subpix_v_ref);
       float w_ref_bl = (1.0 - subpix_u_ref) * subpix_v_ref;
@@ -1519,19 +1571,15 @@ void VIOManager::updateState(cv::Mat img, int level)
 
       for (int x = 0; x < patch_size; x++)
       {
-        uint8_t *img_ptr = (uint8_t *)img.data + (v_ref_i + x * scale - patch_size_half * scale) * width + u_ref_i - patch_size_half * scale;
-        for (int y = 0; y < patch_size; ++y, img_ptr += scale)
+        const uint8_t *img_ptr = current.ptr<uint8_t>(v_ref_i + x - patch_size_half) + u_ref_i - patch_size_half;
+        const auto stride = static_cast<std::ptrdiff_t>(current.step[0]);
+        for (int y = 0; y < patch_size; ++y, ++img_ptr)
         {
-          float du =
-              0.5f *
-              ((w_ref_tl * img_ptr[scale] + w_ref_tr * img_ptr[scale * 2] + w_ref_bl * img_ptr[scale * width + scale] +
-                w_ref_br * img_ptr[scale * width + scale * 2]) -
-               (w_ref_tl * img_ptr[-scale] + w_ref_tr * img_ptr[0] + w_ref_bl * img_ptr[scale * width - scale] + w_ref_br * img_ptr[scale * width]));
-          float dv =
-              0.5f *
-              ((w_ref_tl * img_ptr[scale * width] + w_ref_tr * img_ptr[scale + scale * width] + w_ref_bl * img_ptr[width * scale * 2] +
-                w_ref_br * img_ptr[width * scale * 2 + scale]) -
-               (w_ref_tl * img_ptr[-scale * width] + w_ref_tr * img_ptr[-scale * width + scale] + w_ref_bl * img_ptr[0] + w_ref_br * img_ptr[scale]));
+          auto intensity = [&](const uint8_t *p) {
+            return w_ref_tl*p[0] + w_ref_tr*p[1] + w_ref_bl*p[stride] + w_ref_br*p[stride+1];
+          };
+          const float du = 0.5f * (intensity(img_ptr+1) - intensity(img_ptr-1));
+          const float dv = 0.5f * (intensity(img_ptr+stride) - intensity(img_ptr-stride));
 
           Jimg << du, dv;
           Jimg = Jimg * state->inv_expo_time;
@@ -1542,8 +1590,7 @@ void VIOManager::updateState(cv::Mat img, int level)
           JdR = Jdphi * Jdphi_dR + Jdp * Jdp_dR;
           Jdt = Jdp * Jdp_dt;
 
-          double cur_value =
-              w_ref_tl * img_ptr[0] + w_ref_tr * img_ptr[scale] + w_ref_bl * img_ptr[scale * width] + w_ref_br * img_ptr[scale * width + scale];
+          double cur_value = intensity(img_ptr);
           double res = state->inv_expo_time * cur_value - inv_ref_expo * P[patch_size_total * level + x * patch_size + y];
 
           z(i * patch_size_total + x * patch_size + y) = res;
@@ -1719,7 +1766,7 @@ void VIOManager::processFrame(cv::Mat &img, vector<pointWithVar> &pg, const unor
 
   if (img.channels() == 3) cv::cvtColor(img, img, CV_BGR2GRAY);
 
-  new_frame_.reset(new Frame(cam, img));
+  new_frame_.reset(new Frame(cam, img, inverse_composition_en ? 1 : patch_pyrimid_level + max_search_level));
   updateFrameState(*state);
   
   resetGrid();

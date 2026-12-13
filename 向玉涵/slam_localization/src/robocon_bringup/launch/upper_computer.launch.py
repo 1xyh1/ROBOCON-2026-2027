@@ -26,6 +26,7 @@ def managed_localization(context):
     standalone = IfCondition(LaunchConfiguration('standalone_localization')).evaluate(context)
     localization_file = LaunchConfiguration('localization_config').perform(context)
     mapping_output = LaunchConfiguration('mapping_output').perform(context)
+    fusion_config = LaunchConfiguration('fast_livo2_config_dir').perform(context)
     if mapping_output and localization_file:
         raise ValueError('Mapping and fixed-map localization use separate map->odom owners')
     if mapping_output and not with_lio:
@@ -67,12 +68,33 @@ def managed_localization(context):
     if with_lio:
         from robocon_localization.odom_session import allocate_odom_epoch
         epoch = allocate_odom_epoch(checkpoint.parent / 'odom_epoch.json')
-        executable = Path(get_package_prefix('fast_lio')) / 'lib/fast_lio/fastlio_mapping'
+        frontend_env = {}
+        if fusion_config:
+            # The separate FAST-LIVO2 build uses this workspace's sensor
+            # types, with its own vikit library search path.
+            overlay = Path(get_package_prefix('robocon_bringup')).parent / 'experimental'
+            executable = overlay / 'fast_livo/lib/fast_livo/fastlivo_mapping'
+            if not executable.is_file():
+                raise FileNotFoundError(f'{executable}. Build with bash scripts/build_fusion_humble.sh')
+            vikit = str(overlay / 'vikit_common/lib')
+            frontend_env['LD_LIBRARY_PATH'] = os.pathsep.join(
+                path for path in (vikit, os.environ.get('LD_LIBRARY_PATH', '')) if path)
+            config = Path(fusion_config) / 'livo.yaml'
+            actions.extend([
+                Node(package='robocon_time_alignment', executable='d435i_color_time_align_node',
+                     output='screen', on_exit=[Shutdown(reason='D435i time alignment exited')]),
+                Node(package='robocon_fusion', executable='livo_rgb_rectifier', output='screen',
+                     parameters=[{'camera_file': str(Path(fusion_config) / 'camera.json')}],
+                     on_exit=[Shutdown(reason='FAST-LIVO2 RGB rectifier exited')]),
+            ])
+        else:
+            executable = Path(get_package_prefix('fast_lio')) / 'lib/fast_lio/fastlio_mapping'
+            config = Path(LaunchConfiguration('lio_config_file').perform(context))
         actions.append(Node(
             package='robocon_localization', executable='lio_session_supervisor', output='screen',
             parameters=[{'frontend_executable': str(executable),
-                         'config_file': LaunchConfiguration('lio_config_file').perform(context),
-                         'odom_epoch': epoch}],
+                         'config_file': str(config), 'fast_livo2': bool(fusion_config),
+                         'odom_epoch': epoch}], additional_env=frontend_env,
             on_exit=[Shutdown(reason='Managed LIO session ended')]))
     if localization_file:
         actions.append(Node(
@@ -91,13 +113,14 @@ def managed_localization(context):
                 on_exit=[Shutdown(reason='Automatic map recovery exited')]))
             return actions
     if mapping_output:
-        lio_config = Path(LaunchConfiguration('lio_config_file').perform(context))
-        lio = yaml.safe_load(lio_config.read_text())['/**']['ros__parameters']
-        lidar_origin = [float(coordinate) for coordinate in lio['mapping']['extrinsic_T']]
+        frontend = yaml.safe_load(config.read_text())['/**']['ros__parameters']
+        extrinsics = frontend['extrin_calib' if fusion_config else 'mapping']
+        lidar_origin = [float(coordinate) for coordinate in extrinsics['extrinsic_T']]
         actions.append(Node(package='robocon_global_localization', executable='map_builder_node',
                             output='screen', sigterm_timeout='65',
                             parameters=[{'output_dir': mapping_output,
-                                                          'lidar_origin_body': lidar_origin}],
+                                         'lidar_origin_body': lidar_origin,
+                                         'frontend_name': 'FAST-LIVO2' if fusion_config else 'FAST-LIO2'}],
                             on_exit=[Shutdown(reason='Map builder exited')]))
         return actions
     required_clocks = ['mid360_ptp_clock']
@@ -113,6 +136,20 @@ def managed_localization(context):
             'required_time_sensors': required_clocks}],
         on_exit=[Shutdown(reason='Mission executive exited')]))
     return actions
+
+
+def slam_camera(context):
+    camera_config = LaunchConfiguration('slam_camera_config').perform(context)
+    if not camera_config:
+        return []
+    camera_launch = Path(get_package_share_directory('realsense2_camera')) / 'launch/rs_launch.py'
+    return [GroupAction(
+        scoped=True, forwarding=False,
+        launch_configurations={
+            'config_file': camera_config, 'camera_name': 'camera', 'camera_namespace': 'camera',
+        },
+        actions=[IncludeLaunchDescription(PythonLaunchDescriptionSource(str(camera_launch)))],
+    )]
 
 
 def visualization(context):
@@ -146,6 +183,8 @@ def generate_launch_description():
         DeclareLaunchArgument("standalone_localization", default_value="false",
                               description="Run automatic fixed map localization without a mission session"),
         DeclareLaunchArgument("lio_config_file", default_value=str(package_share / "config/fast_lio_mid360.yaml")),
+        DeclareLaunchArgument("fast_livo2_config_dir", default_value=""),
+        DeclareLaunchArgument("slam_camera_config", default_value=""),
         DeclareLaunchArgument("ptp_verified", default_value="false", description="Deprecated; online evidence is mandatory"),
         DeclareLaunchArgument("ptp_utc_offset_s", default_value="37"),
         DeclareLaunchArgument("camera_serial", default_value="", description="D435i SDK serial; prefix '_' when passing digits through ROS launch"),
@@ -156,6 +195,7 @@ def generate_launch_description():
         DeclareLaunchArgument("match_id", default_value="practice"),
     ]
     hardware = [
+        OpaqueFunction(function=slam_camera),
         GroupAction(
             actions=[IncludeLaunchDescription(PythonLaunchDescriptionSource(camera_launch))],
             condition=IfCondition(LaunchConfiguration("with_camera")),

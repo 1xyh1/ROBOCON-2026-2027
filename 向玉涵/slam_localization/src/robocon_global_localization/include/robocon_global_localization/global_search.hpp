@@ -19,7 +19,7 @@ struct CoarseSearchResult {
 class GlobalSearch {
  public:
   GlobalSearch(const std::vector<Eigen::Vector3d> &map, double resolution_m, double fine_basin_m);
-  void use_loop_search_budget(double minimum_score);
+  void use_loop_search_budget(double minimum_score, const std::vector<Eigen::Vector3d> &history);
   ~GlobalSearch();
   CoarseSearchResult propose(const std::vector<Eigen::Vector3d> &scan,
                              const Eigen::Vector3d &up_in_scan,
@@ -30,6 +30,7 @@ class GlobalSearch {
 
  private:
   std::unique_ptr<cpu::BBS3D> search_;
+  double resolution_;
 };
 
 }  // namespace robocon_global_localization

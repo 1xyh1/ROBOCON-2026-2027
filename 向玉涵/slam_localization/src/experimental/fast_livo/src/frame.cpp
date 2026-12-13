@@ -21,11 +21,13 @@ which is included as part of this source code package.
 
 int Frame::frame_counter_ = 0;
 
-Frame::Frame(vk::AbstractCamera *cam, const cv::Mat &img)
+Frame::Frame(vk::AbstractCamera *cam, const cv::Mat &img, int levels)
     : id_(frame_counter_++), 
       cam_(cam)
 {
   initFrame(img);
+  pyramid_ = std::make_shared<ImgPyr>();
+  frame_utils::createImgPyramid(img_, levels, *pyramid_);
 }
 
 Frame::~Frame()
@@ -53,13 +55,7 @@ namespace frame_utils
 
 void createImgPyramid(const cv::Mat &img_level_0, int n_levels, ImgPyr &pyr)
 {
-  pyr.resize(n_levels);
-  pyr[0] = img_level_0;
-  for (int i = 1; i < n_levels; ++i)
-  {
-    pyr[i] = cv::Mat(pyr[i - 1].rows / 2, pyr[i - 1].cols / 2, CV_8U);
-    vk::halfSample(pyr[i - 1], pyr[i]);
-  }
+  cv::buildPyramid(img_level_0, pyr, n_levels - 1);
 }
 
 } // namespace frame_utils

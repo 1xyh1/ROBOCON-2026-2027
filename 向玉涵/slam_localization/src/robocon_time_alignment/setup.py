@@ -19,6 +19,7 @@ setup(
     entry_points={
         "console_scripts": [
             "d435i_time_align_node = robocon_time_alignment.d435i_time_align_node:main",
+            "d435i_color_time_align_node = robocon_time_alignment.d435i_time_align_node:color_main",
             "mid360_stamp_monitor_node = robocon_time_alignment.mid360_stamp_monitor_node:main",
             "mid360_clock_query_node = robocon_time_alignment.mid360_clock_query_node:main",
         ]

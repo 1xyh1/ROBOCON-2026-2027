@@ -1,14 +1,14 @@
 """Start live MID-360 fixed-map localization and optional RViz."""
 
 import os
+import sys
 from pathlib import Path
 
-from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, LogInfo, OpaqueFunction, Shutdown
 from launch.substitutions import LaunchConfiguration
 from robocon_core.runtime_assets import standalone_localization_arguments
+from robocon_core.slam_profile import camera_driver_config, fusion_config_dir
 import yaml
 
 
@@ -24,19 +24,30 @@ def start_localization(context):
     config = LaunchConfiguration("config").perform(context)
     livox = LaunchConfiguration("livox_config").perform(context)
     state = Path(os.environ.get("ROBOCON_STATE_DIR") or PROJECT_ROOT / "runtime-state").resolve()
+    fusion = fusion_config_dir(CONFIG_DIR, folder)
     arguments = standalone_localization_arguments(
         folder, CONFIG_DIR, state,
         lio_config=CONFIG_DIR / config if config else None,
         livox_config=CONFIG_DIR / livox if livox else None,
+        fusion_config=fusion,
     )
     arguments.update({
         "with_mid360": "true", "with_lio": "true", "with_camera": "false",
         "with_rviz": LaunchConfiguration("rviz").perform(context),
-        "use_sim_time": "false", "mapping_output": "",
+        "use_sim_time": "false",
     })
-    bringup = Path(get_package_share_directory("robocon_bringup")) / "launch/upper_computer.launch.py"
-    return [LogInfo(msg=f"Localization map {folder}"), IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(str(bringup)), launch_arguments=arguments.items(),
+    if fusion is not None:
+        arguments["slam_camera_config"] = str(camera_driver_config(CONFIG_DIR, folder))
+    frontend = "FAST-LIO2" if fusion is None else "FAST-LIVO2"
+    command = [
+        sys.executable, "-B", str(PROJECT_ROOT / "scripts/localization_session.py"),
+        "ros2", "launch", "robocon_bringup", "upper_computer.launch.py",
+        *(f"{name}:={value}" for name, value in arguments.items()),
+    ]
+    return [LogInfo(msg=f"{frontend} localization map {folder}"), ExecuteProcess(
+        cmd=command, name="localization_session", output="screen", sigterm_timeout="14",
+        additional_env={"ROS_DOMAIN_ID": "0"},
+        on_exit=[Shutdown(reason="Localization session stopped")],
     )]
 
 

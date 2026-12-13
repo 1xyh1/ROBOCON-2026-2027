@@ -295,6 +295,14 @@ void LIVMapper::initializeSubscribersAndPublishers(rclcpp::Node::SharedPtr &node
   pubLaserCloudEffect = this->node->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_effected", 100);
   pubLaserCloudMap = this->node->create_publisher<sensor_msgs::msg::PointCloud2>("/Laser_map", 100);
   pubOdomAftMapped = this->node->create_publisher<nav_msgs::msg::Odometry>("/aft_mapped_to_init", 10);
+  if (publish_tf)
+  {
+    odom_broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(this->node);
+  }
+  if (this->node->declare_parameter<bool>("publish.slam_body_cloud", false))
+  {
+    pubBodyCloud = this->node->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered_body", 10);
+  }
   pubPath = this->node->create_publisher<nav_msgs::msg::Path>("/path", 10);
   plane_pub = this->node->create_publisher<visualization_msgs::msg::Marker>("/planner_normal", 1);
   voxel_pub = this->node->create_publisher<visualization_msgs::msg::MarkerArray>("/voxels", 1);
@@ -399,6 +407,10 @@ void LIVMapper::handleVIO()
   euler_cur = RotMtoEuler(_state.rot_end);
   geoQuat = tf::createQuaternionMsgFromRollPitchYaw(euler_cur(0), euler_cur(1), euler_cur(2));
   publish_odometry(pubOdomAftMapped);
+  if (pubBodyCloud && body_cloud_at_image.header.stamp == odomAftMapped.header.stamp)
+  {
+    pubBodyCloud->publish(body_cloud_at_image);
+  }
 
   if (imu_prop_enable) 
   {
@@ -440,6 +452,20 @@ void LIVMapper::handleLIO()
   {
     std::cout << "[ LIO ]: No point!!!" << std::endl;
     return;
+  }
+
+  // IMU propagation clears feats_undistort before the visual update. Retain
+  // this deskewed LiDAR slice in the IMU frame at the common image time.
+  if (pubBodyCloud)
+  {
+    PointCloudXYZI imu_cloud(feats_undistort->size(), 1);
+    for (std::size_t i = 0; i < feats_undistort->size(); ++i)
+    {
+      RGBpointBodyLidarToIMU(&feats_undistort->points[i], &imu_cloud.points[i]);
+    }
+    pcl::toROSMsg(imu_cloud, body_cloud_at_image);
+    body_cloud_at_image.header.frame_id = body_frame;
+    body_cloud_at_image.header.stamp = sec2Stamp(LidarMeasures.last_lio_update_time);
   }
 
   double t0 = omp_get_wtime();
@@ -1517,18 +1543,12 @@ void LIVMapper::publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry
       odomAftMapped.pose.covariance[i] = std::numeric_limits<double>::quiet_NaN();
   }
 
-  if (publish_tf) {
-  static std::shared_ptr<tf2_ros::TransformBroadcaster> br;
-  br = std::make_shared<tf2_ros::TransformBroadcaster>(this->node);
-  tf2::Transform transform;
-  tf2::Quaternion q;
-  transform.setOrigin(tf2::Vector3(_state.pos_end(0), _state.pos_end(1), _state.pos_end(2)));
-  q.setW(geoQuat.w);
-  q.setX(geoQuat.x);
-  q.setY(geoQuat.y);
-  q.setZ(geoQuat.z);
-  transform.setRotation(q);
-  br->sendTransform(geometry_msgs::msg::TransformStamped(createTransformStamped(transform, odomAftMapped.header.stamp, odom_frame, body_frame)));
+  if (odom_broadcaster)
+  {
+    const tf2::Quaternion rotation(geoQuat.x, geoQuat.y, geoQuat.z, geoQuat.w);
+    const tf2::Vector3 position(_state.pos_end(0), _state.pos_end(1), _state.pos_end(2));
+    odom_broadcaster->sendTransform(createTransformStamped(
+        tf2::Transform(rotation, position), odomAftMapped.header.stamp, odom_frame, body_frame));
   }
   pubOdomAftMapped->publish(odomAftMapped);
 }

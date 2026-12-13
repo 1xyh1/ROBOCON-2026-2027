@@ -4,7 +4,9 @@ from pathlib import Path
 import signal
 import subprocess
 
+from nav_msgs.msg import Odometry
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from std_msgs.msg import UInt64
 
 from robocon_core.ros_runtime import spin_node
@@ -15,6 +17,7 @@ class LioSessionSupervisor(Node):
         super().__init__('lio_session_supervisor')
         self.declare_parameter('frontend_executable', '')
         self.declare_parameter('config_file', '')
+        self.declare_parameter('fast_livo2', False)
         self.declare_parameter('odom_epoch', -1)
         executable = Path(self.get_parameter('frontend_executable').value)
         config = Path(self.get_parameter('config_file').value)
@@ -25,11 +28,16 @@ class LioSessionSupervisor(Node):
             raise ValueError('A launch-assigned odometry epoch is required')
         self.epoch = UInt64(data=epoch)
         self.publisher = self.create_publisher(UInt64, '/localization/odom_epoch', 10)
+        self.odom_publisher = self.create_publisher(Odometry, '/odom', 10)
+        self.create_subscription(Odometry, '/Odometry', self.odom_publisher.publish, qos_profile_sensor_data)
         sim_time = str(self.get_parameter('use_sim_time').value).lower()
-        self.child = subprocess.Popen([
+        command = [
             str(executable), '--ros-args', '--params-file', str(config),
             '-r', '__node:=laser_mapping', '-p', 'use_sim_time:=' + sim_time,
-        ], start_new_session=True)
+        ]
+        if self.get_parameter('fast_livo2').value:
+            command.extend(['-r', '/aft_mapped_to_init:=/Odometry'])
+        self.child = subprocess.Popen(command, start_new_session=True)
         self.create_timer(0.2, self._heartbeat)
 
     def _heartbeat(self):

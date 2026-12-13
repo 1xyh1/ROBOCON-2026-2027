@@ -22,7 +22,7 @@ from robocon_interfaces.msg import TimeAlignmentStatus
 
 
 class D435iTimeAlignNode(Node):
-    def __init__(self) -> None:
+    def __init__(self, *, with_depth: bool = True) -> None:
         super().__init__("d435i_time_align")
         self.declare_parameter("color_topic", "/camera/camera/color/image_raw")
         self.declare_parameter(
@@ -71,11 +71,6 @@ class D435iTimeAlignNode(Node):
         self.color_publisher = self.create_publisher(
             Image, prefix + "/color/image_raw", frame_qos
         )
-        self.depth_publisher = self.create_publisher(
-            Image,
-            prefix + "/aligned_depth_to_color/image_raw",
-            frame_qos,
-        )
         self.info_publisher = self.create_publisher(
             CameraInfo, prefix + "/color/camera_info", frame_qos
         )
@@ -97,35 +92,35 @@ class D435iTimeAlignNode(Node):
             str(self.get_parameter("color_topic").value),
             qos_profile=frame_qos,
         )
-        depth = Subscriber(
-            self,
-            Image,
-            str(self.get_parameter("depth_topic").value),
-            qos_profile=frame_qos,
-        )
         color_metadata = Subscriber(
             self,
             Metadata,
             str(self.get_parameter("metadata_topic").value),
             qos_profile=frame_qos,
         )
-        depth_metadata = Subscriber(
-            self,
-            Metadata,
-            str(self.get_parameter("depth_metadata_topic").value),
-            qos_profile=frame_qos,
-        )
-        # With enable_sync + align_depth the locked driver gives all five
-        # messages the same frameset header. Approximate matching at 40 ms can
-        # incorrectly borrow metadata from an adjacent 30 Hz frame.
-        inputs = [color, depth, color_metadata, depth_metadata, camera_info]
-        names = ["color", "depth", "color_metadata", "depth_metadata", "camera_info"]
+        inputs = [color, color_metadata, camera_info]
+        names = ["color", "color_metadata", "camera_info"]
+        callback = self._on_color_frame
+        if with_depth:
+            self.depth_publisher = self.create_publisher(
+                Image, prefix + "/aligned_depth_to_color/image_raw", frame_qos,
+            )
+            depth = Subscriber(
+                self, Image, str(self.get_parameter("depth_topic").value), qos_profile=frame_qos,
+            )
+            depth_metadata = Subscriber(
+                self, Metadata, str(self.get_parameter("depth_metadata_topic").value), qos_profile=frame_qos,
+            )
+            inputs = [color, depth, color_metadata, depth_metadata, camera_info]
+            names = ["color", "depth", "color_metadata", "depth_metadata", "camera_info"]
+            callback = self._on_frame
+        # Exact matching keeps each image with its own capture metadata.
         # Register counters before the synchronizer, so the final input is
         # counted before it invokes the matched-frame callback.
         for name, subscriber in zip(names, inputs):
             subscriber.registerCallback(self._count_input, name)
         self.synchronizer = TimeSynchronizer(inputs, queue_size=frame_depth)
-        self.synchronizer.registerCallback(self._on_frame)
+        self.synchronizer.registerCallback(callback)
         self.create_timer(1.0, self._publish_diagnostics)
 
     def _count_input(self, message, name):
@@ -139,30 +134,37 @@ class D435iTimeAlignNode(Node):
         depth_metadata: Metadata,
         camera_info: CameraInfo,
     ) -> None:
+        self._on_color_frame(color, color_metadata, camera_info, depth, depth_metadata)
+
+    def _on_color_frame(
+        self,
+        color: Image,
+        color_metadata: Metadata,
+        camera_info: CameraInfo,
+        depth: Image | None = None,
+        depth_metadata: Metadata | None = None,
+    ) -> None:
         self._frame_counts["matched"] += 1
         self._last_pair_monotonic = time.monotonic()
         host_receive_s = self.get_clock().now().nanoseconds * 1e-9
         try:
-            color_fields = json.loads(color_metadata.json_data)
-            depth_fields = json.loads(depth_metadata.json_data)
-            if not isinstance(color_fields, dict) or not isinstance(depth_fields, dict):
-                raise ValueError("metadata must be a JSON object")
-            color_sensor_s = float(color_fields["frame_timestamp"]) * 1e-3
-            depth_sensor_s = float(depth_fields["frame_timestamp"]) * 1e-3
-            color_domain = str(color_fields.get("clock_domain", "unknown"))
-            depth_domain = str(depth_fields.get("clock_domain", "unknown"))
-        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            color_sensor_s, color_domain = self._capture_clock(color_metadata)
+            if depth_metadata is not None:
+                depth_sensor_s, depth_domain = self._capture_clock(depth_metadata)
+        except (KeyError, TypeError, ValueError) as exc:
             self._rejection_counts["invalid_metadata"] += 1
             self._publish_status(False, f"invalid_metadata:{exc}")
             return
 
-        result = self.frame_clock.update(
-            color_sensor_s, depth_sensor_s, color_domain, depth_domain, host_receive_s
-        )
-        detail = (
-            f"{result.reason};color_domain={color_domain};depth_domain={depth_domain}"
-            f";color_depth_delta_s={depth_sensor_s - color_sensor_s:.6f}"
-        )
+        detail = f"color_domain={color_domain}"
+        if depth_metadata is None:
+            result = self.frame_clock.update_color(color_sensor_s, color_domain, host_receive_s)
+        else:
+            result = self.frame_clock.update(
+                color_sensor_s, depth_sensor_s, color_domain, depth_domain, host_receive_s
+            )
+            detail += f";depth_domain={depth_domain};color_depth_delta_s={depth_sensor_s - color_sensor_s:.6f}"
+        detail = f"{result.reason};{detail}"
         self._publish_status(result.valid, detail, result.fit)
         if not result.valid:
             self._rejection_counts[result.reason] += 1
@@ -170,15 +172,18 @@ class D435iTimeAlignNode(Node):
         self._frame_counts["accepted"] += 1
 
         color_stamp = self._stamp(result.color_time_s)
-        depth_stamp = self._stamp(result.depth_time_s)
-        # Share immutable image buffers; only the headers are changed here.
-        # Deep-copying ~1.5 MB per pair is unnecessary at 30 Hz.
-        output_color = self._with_stamp(color, color_stamp)
-        output_depth = self._with_stamp(depth, depth_stamp)
-        self.color_publisher.publish(output_color)
-        self.depth_publisher.publish(output_depth)
-        output_info = self._with_stamp(camera_info, color_stamp)
-        self.info_publisher.publish(output_info)
+        # Copy the headers and share the image buffers.
+        self.color_publisher.publish(self._with_stamp(color, color_stamp))
+        if depth is not None:
+            self.depth_publisher.publish(self._with_stamp(depth, self._stamp(result.depth_time_s)))
+        self.info_publisher.publish(self._with_stamp(camera_info, color_stamp))
+
+    @staticmethod
+    def _capture_clock(message: Metadata) -> tuple[float, str]:
+        fields = json.loads(message.json_data)
+        if not isinstance(fields, dict):
+            raise ValueError("metadata must be a JSON object")
+        return float(fields["frame_timestamp"]) * 1e-3, str(fields.get("clock_domain", "unknown"))
 
     @staticmethod
     def _with_stamp(message, stamp):
@@ -198,7 +203,7 @@ class D435iTimeAlignNode(Node):
         if stale:
             # A diagnostics-only heartbeat is invisible to the mission time gate.
             # Do not leave its last valid clock evidence latched after the
-            # five-message exact synchronizer stops producing pairs.
+            # matching frames stop arriving.
             self._publish_status(False, "no_recent_exact_pair")
         values = {"input/" + name: count for name, count in self._input_counts.items()}
         values.update({"frames/" + name: count for name, count in self._frame_counts.items()})
@@ -241,6 +246,10 @@ class D435iTimeAlignNode(Node):
 
 def main(args: list[str] | None = None) -> None:
     spin_node(D435iTimeAlignNode, args)
+
+
+def color_main(args: list[str] | None = None) -> None:
+    spin_node(lambda: D435iTimeAlignNode(with_depth=False), args)
 
 
 if __name__ == "__main__":

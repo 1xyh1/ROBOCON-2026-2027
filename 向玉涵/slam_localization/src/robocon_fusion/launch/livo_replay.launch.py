@@ -33,7 +33,7 @@ def start(context):
         raise RuntimeError("No TF publication is permitted by this replay launch")
     debug = LaunchConfiguration("gdb").perform(context) == "true"
     return [
-        Node(package="robocon_time_alignment", executable="d435i_time_align_node", output="screen",
+        Node(package="robocon_time_alignment", executable="d435i_color_time_align_node", output="screen",
              condition=IfCondition(LaunchConfiguration("raw_camera")),
              parameters=[{"use_sim_time": True}], on_exit=[Shutdown(reason="D435i time alignment exited")]),
         Node(package="robocon_fusion", executable="livo_rgb_rectifier", output="screen",

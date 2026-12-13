@@ -5,6 +5,8 @@
 #include <queue>
 #include <memory>
 #include <chrono>
+#include <set>
+#include <array>
 #include <Eigen/Dense>
 
 #include <discrete_transformation/discrete_transformation.hpp>
@@ -26,6 +28,8 @@ public:
   void set_tar_points(const std::vector<Eigen::Vector3d>& points, double min_level_res, int max_level);
 
   void set_src_points(const std::vector<Eigen::Vector3d>& points);
+
+  void restrict_to_revisits(const std::vector<Eigen::Vector3d>& positions, double radius);
 
   void set_trans_search_range(const std::vector<Eigen::Vector3d>& points);
 
@@ -98,16 +102,9 @@ private:
 
   std::vector<DiscreteTransformation<double>> create_init_transset(const AngularInfo& init_ang_info);
 
-  void calc_score(
-    DiscreteTransformation<double>& trans,
-    const double trans_res,
-    const Eigen::Vector3d& rpy_res,
-    const Eigen::Vector3d& min_rpy,
-    const std::vector<Eigen::Vector4i>& buckets,
-    const int max_bucket_scan_count,
-    const std::vector<Eigen::Vector3d>& points);
+  bool allowed_translation(const DiscreteTransformation<double>& pose) const;
+  std::vector<std::set<std::array<int, 3>>> revisit_cells_;
 
-private:
   Eigen::Matrix4d global_pose_;
   bool has_timed_out_, has_localized_;
   double elapsed_time_;

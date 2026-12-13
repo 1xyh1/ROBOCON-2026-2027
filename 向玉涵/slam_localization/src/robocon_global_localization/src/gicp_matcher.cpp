@@ -69,7 +69,7 @@ struct Candidate {
 
 class Gicp : public pcl::GeneralizedIterativeClosestPoint<pcl::PointXYZ, pcl::PointXYZ> {
  public:
-  MatricesVectorPtr target_covariances(const Cloud::ConstPtr &cloud, const KdTreePtr &tree) {
+  MatricesVectorPtr point_covariances(const Cloud::ConstPtr &cloud, const KdTreePtr &tree) {
     auto covariances = std::make_shared<MatricesVector>();
     computeCovariances<pcl::PointXYZ>(cloud, tree, *covariances);
     return covariances;
@@ -82,7 +82,7 @@ struct GicpMatcher::Target {
   explicit Target(Cloud::ConstPtr points)
       : map(std::move(points)), tree(std::make_shared<Gicp::KdTree>()) {
     tree->setInputCloud(map);
-    covariances = Gicp().target_covariances(map, tree);
+    covariances = Gicp().point_covariances(map, tree);
   }
   Cloud::ConstPtr map;
   Gicp::KdTreePtr tree;
@@ -120,6 +120,13 @@ MatchResult GicpMatcher::match(const Cloud::ConstPtr &scan,
     return rejected;
   }
   const auto &tree = *target_->tree;
+  Gicp::KdTreePtr source_tree;
+  Gicp::MatricesVectorPtr source_covariances;
+  if (seeds.size() > 1) {
+    source_tree = std::make_shared<Gicp::KdTree>();
+    source_tree->setInputCloud(source);
+    source_covariances = Gicp().point_covariances(source, source_tree);
+  }
   std::vector<Candidate> candidates;
   for (const auto &seed : seeds) {
     if (cancel_requested && cancel_requested->load()) {
@@ -129,11 +136,16 @@ MatchResult GicpMatcher::match(const Cloud::ConstPtr &scan,
     }
     if (std::chrono::steady_clock::now() >= deadline) {
       rejected.rejection_reason = "matching_timeout";
-      break;
+      rejected.evaluated_seeds = candidates.size();
+      return rejected;
     }
     if (!seed.allFinite()) continue;
     Gicp gicp;
     gicp.setInputSource(source);
+    if (source_tree) {
+      gicp.setSearchMethodSource(source_tree, true);
+      gicp.setSourceCovariances(source_covariances);
+    }
     gicp.setInputTarget(target_->map);
     gicp.setSearchMethodTarget(target_->tree, true);
     gicp.setTargetCovariances(target_->covariances);
@@ -208,6 +220,11 @@ MatchResult GicpMatcher::match(const Cloud::ConstPtr &scan,
   }
   if (cancel_requested && cancel_requested->load()) {
     rejected.rejection_reason = "cancelled";
+    rejected.evaluated_seeds = candidates.size();
+    return rejected;
+  }
+  if (std::chrono::steady_clock::now() >= deadline) {
+    rejected.rejection_reason = "matching_timeout";
     rejected.evaluated_seeds = candidates.size();
     return rejected;
   }

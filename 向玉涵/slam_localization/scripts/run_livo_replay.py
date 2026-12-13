@@ -23,13 +23,10 @@ import yaml
 from ament_index_python.packages import get_package_prefix
 from robocon_core.livo_config import replay_log_failures
 from robocon_core.livo_evidence import build_identity, motion_summary, timing_summary, visual_update_summary
+from robocon_core.slam_profile import COLOR_TOPICS
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIGNED_COLOR = "/sensors/d435i/color/image_raw"
-RAW_CAMERA_TOPICS = tuple("/camera/camera/" + name for name in (
-    "color/image_raw", "color/camera_info", "color/metadata",
-    "aligned_depth_to_color/image_raw", "depth/metadata",
-))
 
 
 def stop(process, *, launch_forwards_signal=False):
@@ -79,7 +76,7 @@ def main():
                 for entry in metadata["rosbag2_bagfile_information"]["topics_with_message_count"]
                 if entry["message_count"]}
     raw_camera = ALIGNED_COLOR not in recorded
-    inputs = ("/livox/lidar", "/livox/imu", *(RAW_CAMERA_TOPICS if raw_camera else (ALIGNED_COLOR,)))
+    inputs = ("/livox/lidar", "/livox/imu", *(COLOR_TOPICS if raw_camera else (ALIGNED_COLOR,)))
     missing = sorted(set(inputs) - recorded)
     if missing:
         parser.error("missing recorded sensor inputs: " + ", ".join(missing))
