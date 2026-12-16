@@ -1,0 +1,14 @@
+[Unit]
+Description=Sync eno1 PTP hardware clock from system time for MID-360
+Requires=robocon-ptp4l.service
+After=robocon-ptp4l.service
+ConditionPathExists=/sys/class/net/eno1
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/phc2sys -c eno1 -s CLOCK_REALTIME -w
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

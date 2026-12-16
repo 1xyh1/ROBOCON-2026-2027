@@ -1,0 +1,22 @@
+cd ~/xyy/mid360_localization_ws
+export ROS_DOMAIN_ID=0
+bash run_localization.sh
+
+cd ~/xyy/2027Robot-R2_PC
+export ROS_DOMAIN_ID=0
+bash launch.sh
+
+cd ~/xyy/2027Robot-R2_PC
+export ROS_DOMAIN_ID=0
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+ros2 run robocon_local_navigation goal_navigator --ros-args \
+  --params-file "$PWD/nav_params.yaml" \
+  -p drive_enabled:=true
+  
+  export ROS_DOMAIN_ID=0
+source /opt/ros/humble/setup.bash
+ros2 control list_controllers
+ros2 topic echo /lidar_navigation/status --once
+

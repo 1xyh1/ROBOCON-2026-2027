@@ -1,0 +1,28 @@
+frame: map
+up_axis: z
+pcd_file: map.pcd
+keyframes: 855
+loops: 9
+method: FAST-LIO2 + 3D-BBS + GICP + GTSAM iSAM2
+loop_attempts: 175
+loop_pairs:
+  - [10, 25]
+  - [17, 34]
+  - [25, 54]
+  - [16, 65]
+  - [0, 76]
+  - [0, 88]
+  - [77, 101]
+  - [75, 106]
+  - [131, 193]
+loop_rejections:
+  global_search_timeout: 164
+  poor_alignment: 2
+static_filter: voxel_ray_visibility
+visibility_frames: 1261
+observed_voxels: 110369
+removed_dynamic_voxels: 4952
+visibility_input_points: 4295297
+removed_dynamic_returns: 12761
+map_points: 354469
+filter_seconds: 3.32463
