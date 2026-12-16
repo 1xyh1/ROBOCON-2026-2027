@@ -1,0 +1,4 @@
+source;share/robocon_navbot/local_setup.bash
+source;share/robocon_navbot/local_setup.dsv
+source;share/robocon_navbot/local_setup.sh
+source;share/robocon_navbot/local_setup.zsh

@@ -1,0 +1,27 @@
+{
+  "source_triangles": 10152,
+  "resolution": 0.05,
+  "maps": {
+    "full_field": {
+      "0": 6137,
+      "254": 44039,
+      "205": 0
+    },
+    "ground": {
+      "0": 6137,
+      "254": 29451,
+      "205": 14588
+    },
+    "l1": {
+      "0": 6137,
+      "254": 13604,
+      "205": 30435
+    },
+    "l2": {
+      "0": 6137,
+      "254": 4888,
+      "205": 39151
+    }
+  },
+  "notes": "Geometric walkability including simulation-only L2 ramps and shared transition cells."
+}

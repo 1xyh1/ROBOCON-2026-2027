@@ -1,0 +1,18 @@
+<library path="leg_hardware">
+  <class name="leg/LegSystem"
+         type="leg::LegSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Leg hardware interface. Uses shared_package's Communication_Interface
+      to read joint feedback and write joint commands.
+    </description>
+  </class>
+
+  <class name="leg/LegController"
+         type="leg::LegController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Leg controller (scaffold). Not spawned by robot.launch yet.
+    </description>
+  </class>
+</library>

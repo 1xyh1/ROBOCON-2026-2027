@@ -1,0 +1,397 @@
+{
+  "frame": "world",
+  "units": "meters",
+  "regions": {
+    "L1_Red": {
+      "bounds_m": [
+        -3.0,
+        -3.0,
+        0.6,
+        3.0,
+        0.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1_Red",
+      "legacy_reference_plane_z_m": 0.60001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1_Blue": {
+      "bounds_m": [
+        -3.0,
+        0.0,
+        0.6,
+        3.0,
+        3.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1_Blue",
+      "legacy_reference_plane_z_m": 0.60001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Transfer_R": {
+      "bounds_m": [
+        0.8,
+        -4.0,
+        0.6,
+        1.8,
+        -3.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Transfer_R",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Transfer_B": {
+      "bounds_m": [
+        0.8,
+        3.0,
+        0.6,
+        1.8,
+        4.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Transfer_B",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Corner__2750__2750": {
+      "bounds_m": [
+        -3.0,
+        -3.0,
+        0.6,
+        -2.5,
+        -2.5,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Corner__2750__2750",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Corner__2750_2750": {
+      "bounds_m": [
+        -3.0,
+        2.5,
+        0.6,
+        -2.5,
+        3.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Corner__2750_2750",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Corner_2750__2750": {
+      "bounds_m": [
+        2.5,
+        -3.0,
+        0.6,
+        3.0,
+        -2.5,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Corner_2750__2750",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Corner_2750_2750": {
+      "bounds_m": [
+        2.5,
+        2.5,
+        0.6,
+        3.0,
+        3.0,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Corner_2750_2750",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Shared__2250": {
+      "bounds_m": [
+        -3.0,
+        -0.5,
+        0.6,
+        -2.25,
+        0.5,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Shared__2250",
+      "legacy_reference_plane_z_m": 0.60005,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1SharedSpot__2250": {
+      "bounds_m": [
+        -3.0,
+        -0.25,
+        0.6,
+        -2.5,
+        0.25,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1SharedSpot__2250",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1Shared_2250": {
+      "bounds_m": [
+        2.25,
+        -0.5,
+        0.6,
+        3.0,
+        0.5,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1Shared_2250",
+      "legacy_reference_plane_z_m": 0.60005,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L1SharedSpot_2250": {
+      "bounds_m": [
+        2.5,
+        -0.25,
+        0.6,
+        3.0,
+        0.25,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L1SharedSpot_2250",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L2Spot__1250__1250": {
+      "bounds_m": [
+        -1.5,
+        -1.5,
+        0.9,
+        -1.0,
+        -1.0,
+        0.9
+      ],
+      "surface_height_m": 0.9,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L2Spot__1250__1250",
+      "legacy_reference_plane_z_m": 0.9001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L2Spot__1250_1250": {
+      "bounds_m": [
+        -1.5,
+        1.0,
+        0.9,
+        -1.0,
+        1.5,
+        0.9
+      ],
+      "surface_height_m": 0.9,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L2Spot__1250_1250",
+      "legacy_reference_plane_z_m": 0.9001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L2Spot_1250__1250": {
+      "bounds_m": [
+        1.0,
+        -1.5,
+        0.9,
+        1.5,
+        -1.0,
+        0.9
+      ],
+      "surface_height_m": 0.9,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L2Spot_1250__1250",
+      "legacy_reference_plane_z_m": 0.9001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "L2Spot_1250_1250": {
+      "bounds_m": [
+        1.0,
+        1.0,
+        0.9,
+        1.5,
+        1.5,
+        0.9
+      ],
+      "surface_height_m": 0.9,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "L2Spot_1250_1250",
+      "legacy_reference_plane_z_m": 0.9001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Retry_R": {
+      "bounds_m": [
+        -3.0,
+        -2.23,
+        0.6,
+        -2.3000000000000003,
+        -1.53,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Retry_R",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Retry_B": {
+      "bounds_m": [
+        -3.0,
+        1.53,
+        0.6,
+        -2.3000000000000003,
+        2.23,
+        0.6
+      ],
+      "surface_height_m": 0.6,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Retry_B",
+      "legacy_reference_plane_z_m": 0.6001000000000001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "GroundShared": {
+      "bounds_m": [
+        3.65,
+        -0.6,
+        0.0,
+        4.8500000000000005,
+        0.6,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "GroundShared",
+      "legacy_reference_plane_z_m": 5e-05,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "MustikaZone": {
+      "bounds_m": [
+        -4.45,
+        -0.5,
+        0.0,
+        -3.45,
+        0.5,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "MustikaZone",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Start_R_0": {
+      "bounds_m": [
+        4.75,
+        -5.45,
+        0.0,
+        5.45,
+        -4.75,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Start_R_0",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Start_R_1": {
+      "bounds_m": [
+        4.75,
+        -4.65,
+        0.0,
+        5.45,
+        -3.95,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Start_R_1",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Storage_R": {
+      "bounds_m": [
+        -5.45,
+        -5.45,
+        0.0,
+        -4.45,
+        -3.45,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Storage_R",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Start_B_0": {
+      "bounds_m": [
+        4.75,
+        4.75,
+        0.0,
+        5.45,
+        5.45,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Start_B_0",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Start_B_1": {
+      "bounds_m": [
+        4.75,
+        3.95,
+        0.0,
+        5.45,
+        4.65,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Start_B_1",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    },
+    "Storage_B": {
+      "bounds_m": [
+        -5.45,
+        3.45,
+        0.0,
+        -4.45,
+        5.45,
+        0.0
+      ],
+      "surface_height_m": 0.0,
+      "vertical_boundary": "Region extends upward; height limit not specified by rule",
+      "name": "Storage_B",
+      "legacy_reference_plane_z_m": 0.0001,
+      "display": "Native support solid face material; reference object hidden"
+    }
+  },
+  "warning": "Semantic data only; no enforcement plugin"
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Robocon MID-360 PTP grandmaster on eno1
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/sys/class/net/eno1
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/ptp4l -i eno1 -l 6
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

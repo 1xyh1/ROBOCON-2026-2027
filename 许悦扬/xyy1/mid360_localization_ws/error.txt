@@ -1,0 +1,51 @@
+vidia@RobopioneerAMD:~/xyy/mid360_localization_ws$ source /opt/ros/humble/setup.bash 
+nvidia@RobopioneerAMD:~/xyy/mid360_localization_ws$ source install/setup.bash 
+bash: install/setup.bash: 没有那个文件或目录
+nvidia@RobopioneerAMD:~/xyy/mid360_localization_ws$ source install/local_setup.bash 
+bash: install/local_setup.bash: 没有那个文件或目录
+nvidia@RobopioneerAMD:~/xyy/mid360_localization_ws$ colcon build
+Starting >>> livox_ros_driver2
+Starting >>> robocon_interfaces
+Starting >>> robocon_core
+Starting >>> robocon_local_navigation
+Finished <<< robocon_local_navigation [0.66s]                         
+Finished <<< robocon_core [0.70s]                                     
+Finished <<< robocon_interfaces [5.07s]                                   
+Starting >>> robocon_global_localization
+--- stderr: livox_ros_driver2                                               
+/usr/include/apr-1.0
+apr-1
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp: In member function ‘void livox_ros::LidarPubHandler::LivoxLidarPointCloudProcess(livox_ros::RawPacket&)’:
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp:502:12: error: ‘kLivoxLidarDoubleEchoData’ was not declared in this scope; did you mean ‘kLivoxLidarImuData’?
+  502 |       case kLivoxLidarDoubleEchoData:
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |            kLivoxLidarImuData
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp: In member function ‘void livox_ros::LidarPubHandler::ProcessDoubleEchoPoint(livox_ros::RawPacket&)’:
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp:636:3: error: ‘LivoxLidarDoubleEchoRawPoint’ was not declared in this scope; did you mean ‘LivoxLidarImuRawPoint’?
+  636 |   LivoxLidarDoubleEchoRawPoint* raw = (LivoxLidarDoubleEchoRawPoint*)pkt.raw_data.data();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |   LivoxLidarImuRawPoint
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp:636:33: error: ‘raw’ was not declared in this scope
+  636 |   LivoxLidarDoubleEchoRawPoint* raw = (LivoxLidarDoubleEchoRawPoint*)pkt.raw_data.data();
+      |                                 ^~~
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp:636:69: error: expected primary-expression before ‘)’ token
+  636 |   LivoxLidarDoubleEchoRawPoint* raw = (LivoxLidarDoubleEchoRawPoint*)pkt.raw_data.data();
+      |                                                                     ^
+/home/nvidia/xyy/mid360_localization_ws/src/livox_ros_driver2/src/comm/pub_handler.cpp:639:12: warning: unused variable ‘index’ [-Wunused-variable]
+  639 |   uint32_t index = 0;
+      |            ^~~~~
+gmake[2]: *** [CMakeFiles/livox_ros_driver2.dir/build.make:216：CMakeFiles/livox_ros_driver2.dir/src/comm/pub_handler.cpp.o] 错误 1
+gmake[2]: *** 正在等待未完成的任务....
+gmake[1]: *** [CMakeFiles/Makefile2:614：CMakeFiles/livox_ros_driver2.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2
+---
+Failed   <<< livox_ros_driver2 [12.4s, exited with code 2]
+Aborted  <<< robocon_global_localization [29.4s]
+
+Summary: 3 packages finished [34.7s]
+  1 package failed: livox_ros_driver2
+  1 package aborted: robocon_global_localization
+  2 packages had stderr output: livox_ros_driver2 robocon_global_localization
+  3 packages not processed
+nvidia@RobopioneerAMD:~/xyy/mid360_localization_ws$ 
+

@@ -1,0 +1,6445 @@
+{
+  "duration": 180,
+  "scenarios": [
+    {
+      "id": "S01",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 856137098,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 27,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 31,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 82,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 86,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 92,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 117,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 146549456,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 80,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 84,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 90,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 91,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 1445824232,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 56,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 84,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 90,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 96,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 116,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 785776251,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 27,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 85,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 87,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 91,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 118,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 1450735695,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 79,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 83,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 88,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 1790796750,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 31,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 85,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 85,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 90,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 94,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 1490327934,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 56,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 85,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 91,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "summary": "对手先完成专属塔，随后完成第二座",
+      "seed": 973559177,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 88,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 94,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 112,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 795972662,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 34,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 49,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 49,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 80,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 132,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 1300019308,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 70,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 75,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 128,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 1212187700,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 44,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 45,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 70,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 75,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 128,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 962399031,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 36,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 51,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 77,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 88,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 134,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 884107068,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 32,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 56,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 66,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 126,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 1316722346,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 39,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 49,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 54,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 72,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 76,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 84,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 137,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 120786187,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 120,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "summary": "对手抢建公共 L1 塔并在后段翻向蓝面",
+      "seed": 769858949,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 28,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 32,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 39,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 62,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 122,
+          "kind": "tower",
+          "target": "L1_3",
+          "cap": "blue",
+          "when": "red_cap"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 595636899,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 64,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 253573729,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 62,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 117,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 1795760831,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 44,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 44,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 87,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 1746827709,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 27,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 49,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 88,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 1962863963,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 64,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 75,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 1307691929,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 593625719,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 27,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 58,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 87,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "summary": "对手优先争夺 L2 同侧公共塔",
+      "seed": 83632117,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 31,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 54,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 85,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 591804071,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 51,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 75,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 102,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 109,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 116,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 116,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 598937746,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 44,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 64,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 93,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 100,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 108,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 937634000,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 27,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 36,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 51,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 51,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 56,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 100,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 104,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 110,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 619114007,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 51,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 72,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 102,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 107,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 111,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 53965889,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 45,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 94,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 105,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 1911185348,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 30,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 44,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 65,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 90,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 93,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 102,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 2075927353,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 29,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 40,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 93,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 100,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S32",
+      "summary": "对手在两处共享塔产生交叉压力",
+      "seed": 1677674201,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 47,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_1",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 96,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 102,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 106,
+          "kind": "tower",
+          "target": "L1_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S33",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 1973459397,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 44,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 90,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 138,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 143,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 150,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S34",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 53358396,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 28,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 116,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 129,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 136,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 142,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S35",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 936881477,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 49,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 137,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 143,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 149,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S36",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 1057184647,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 50,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 118,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 137,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 141,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 147,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S37",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 1199445963,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 27,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 128,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 135,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 140,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S38",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 1471902842,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 24,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 138,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 142,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 150,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S39",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 800098587,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 40,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 44,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 60,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 82,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 130,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 137,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 143,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S40",
+      "summary": "对手在残局封顶并争取最后一次得分",
+      "seed": 1281334485,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 46,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 136,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 143,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 149,
+          "kind": "tower",
+          "target": "L2_4",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        }
+      ]
+    },
+    {
+      "id": "S41",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 1513288433,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 54,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 56,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 60,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 66,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 127,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S42",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 93561176,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 33,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 44,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 57,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 119,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S43",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 596670737,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 40,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 44,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 50,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 55,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 57,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 66,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 74,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 112,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 130,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S44",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 711108803,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 56,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 62,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 123,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S45",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 359391544,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 26,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 31,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 112,
+          "kind": "stone_placed"
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S46",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 2073453526,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 27,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 42,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 56,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 57,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 117,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 117,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S47",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 1274839846,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 26,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 54,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 112,
+          "kind": "stone_placed"
+        },
+        {
+          "at": 118,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S48",
+      "summary": "对手取得资格后安放五色石",
+      "seed": 1237630289,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 36,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 51,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 56,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L1_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 126,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S49",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 802404510,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 34,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 45,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 98,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S50",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 887097844,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 38,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 53,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 63,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 87,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 106,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 119,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S51",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 1344720220,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 21,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 36,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 46,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 53,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 56,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 89,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S52",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 1236646015,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 32,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 38,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 43,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 64,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 96,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 117,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S53",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 1408855843,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 42,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 46,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 56,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 62,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 70,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 86,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 99,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S54",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 1785168306,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 26,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 40,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 50,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 87,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 93,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 120,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S55",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 1906613682,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 52,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 53,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 62,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 105,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S56",
+      "summary": "共享塔冠出现双色面，可重新争取",
+      "seed": 579541069,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 29,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 35,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 39,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 50,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 64,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 69,
+          "kind": "tower",
+          "target": "L2_2",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 103,
+          "kind": "tower",
+          "target": "L2_2",
+          "cap": "neutral",
+          "when": "has_cap"
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "S57",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 743840458,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 25,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 40,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 41,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 52,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 84,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 98,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 148,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S58",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 1044142352,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 32,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 47,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 47,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 77,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 104,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 117,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 154,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S59",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 105142825,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 20,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 24,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 28,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 35,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 58,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 60,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 85,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 92,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 142,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S60",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 487455419,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 39,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 43,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 48,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 54,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 54,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 74,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 79,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 84,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 111,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 121,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 161,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S61",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 1819472271,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 26,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 30,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 31,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 36,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 41,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 55,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 61,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 67,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 91,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 98,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 114,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 148,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S62",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 1852096014,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 20,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 24,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 27,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 31,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 35,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_6",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 55,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 59,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 61,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 66,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 85,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 92,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 113,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 142,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S63",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 637765823,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 23,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 37,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 49,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 52,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 72,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 76,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 82,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 83,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 109,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 115,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 159,
+          "kind": "stone_placed"
+        }
+      ]
+    },
+    {
+      "id": "S64",
+      "summary": "双方争取五色石，我方接球机会由场景提供",
+      "seed": 879304137,
+      "events": [
+        {
+          "at": 0,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 22,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 33,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 37,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 41,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 45,
+          "kind": "tower",
+          "target": "L1_5",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 48,
+          "kind": "enemy_delivery",
+          "count": 3
+        },
+        {
+          "at": 59,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 68,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": null,
+          "cap": null
+        },
+        {
+          "at": 73,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": null
+        },
+        {
+          "at": 77,
+          "kind": "tower",
+          "target": "L2_3",
+          "base": "blue",
+          "mid": "blue",
+          "cap": "blue"
+        },
+        {
+          "at": 89,
+          "kind": "supply",
+          "block": 2,
+          "cap": 1
+        },
+        {
+          "at": 105,
+          "kind": "stone_offer"
+        },
+        {
+          "at": 116,
+          "kind": "supply",
+          "block": 2,
+          "cap": 0
+        },
+        {
+          "at": 155,
+          "kind": "stone_placed"
+        }
+      ]
+    }
+  ]
+}

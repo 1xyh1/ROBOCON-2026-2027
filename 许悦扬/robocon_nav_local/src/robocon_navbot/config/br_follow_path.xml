@@ -1,0 +1,14 @@
+<!-- Humble Nav2. Replan while driving. Clear the local grid and retry once. -->
+<root main_tree_to_execute="BRNavigation">
+  <BehaviorTree ID="BRNavigation">
+    <PipelineSequence name="BRReplanning">
+      <RateController hz="1.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <RecoveryNode number_of_retries="1" name="RetryFollowPath">
+        <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="goal_checker"/>
+        <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+      </RecoveryNode>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

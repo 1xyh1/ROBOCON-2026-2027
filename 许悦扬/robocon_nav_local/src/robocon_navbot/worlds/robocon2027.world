@@ -1,0 +1,2237 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.7">
+  <world name="robocon2027">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.85 0.88 0.92 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <include>
+      <uri>model://robocon2027_field</uri>
+    </include>
+    <model name="Sky_00">
+      <pose>3.77 -0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_00_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_01">
+      <pose>4.25 -0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_01_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_02">
+      <pose>4.73 -0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_02_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_03">
+      <pose>4.01 -0.24 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_03_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_04">
+      <pose>4.49 -0.24 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_04_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_05">
+      <pose>3.77 0 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_05_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_06">
+      <pose>4.73 0 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_06_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_07">
+      <pose>4.01 0.24 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_07_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_08">
+      <pose>4.49 0.24 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_08_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_09">
+      <pose>3.77 0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_09_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_10">
+      <pose>4.25 0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_10_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="Sky_11">
+      <pose>4.73 0.48 0.1 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.115</mass>
+          <inertia>
+            <ixx>0.000766666666667</ixx>
+            <iyy>0.000766666666667</iyy>
+            <izz>0.000766666666667</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="face_0">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_0.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_1">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_1.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_2">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_2.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_3">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_3.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_4">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_4.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.874509803922 0.133333333333 0.133333333333 1</ambient>
+            <diffuse>0.874509803922 0.133333333333 0.133333333333 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_5">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_5.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_6">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_6.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_7">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_7.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_8">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_8.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+        <visual name="face_9">
+          <geometry>
+            <mesh>
+              <uri>model://robocon2027_field/meshes/Sky_11_face_9.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.196078431373 0 1 1</ambient>
+            <diffuse>0.196078431373 0 1 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+          <cast_shadows>true</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="earth_pad_red">
+      <static>true</static>
+      <pose>-4.95 -4.45 0.01 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry><box><size>0.7 1.75 0.02</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.7 1.75 0.02</size></box></geometry>
+          <material>
+            <ambient>0.874 0.133 0.133 1</ambient>
+            <diffuse>0.874 0.133 0.133 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="earth_pad_blue">
+      <static>true</static>
+      <pose>-4.95 4.45 0.01 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry><box><size>0.7 1.75 0.02</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.7 1.75 0.02</size></box></geometry>
+          <material>
+            <ambient>0.196 0.0 1.0 1</ambient>
+            <diffuse>0.196 0.0 1.0 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="MustikaBall">
+      <pose>-3.95 0 0.543588989435 0 0 0</pose>
+      <static>false</static>
+      <link name="body">
+        <gravity>true</gravity>
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.1</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+              <threshold>0.1</threshold>
+            </bounce>
+          </surface>
+        </collision>
+        <inertial>
+          <mass>0.42</mass>
+          <inertia>
+            <ixx>0.0028</ixx>
+            <iyy>0.0028</iyy>
+            <izz>0.0028</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <sphere>
+              <radius>0.1</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.921568627451 0.921568627451 0.921568627451 1</ambient>
+            <diffuse>0.921568627451 0.921568627451 0.921568627451 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <gui fullscreen="false">
+      <camera name="user_camera">
+        <pose>9 -9 10 0 0.65 2.35619449</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+  </world>
+</sdf>
